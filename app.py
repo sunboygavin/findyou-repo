@@ -248,6 +248,11 @@ def print_html_page():
     return render_template('resume_print.html')
 
 
+@app.route('/print-pdf.html')
+def print_pdf_page():
+    return render_template('print_pdf.html')
+
+
 @app.route('/index.html')
 def index_html_alias():
     from flask import redirect

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>刘俊 · 简历 (一页版)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c0c0d; --ink-2:#3d3d3f; --ink-3:#76767a;
+  --line:#e2e2df; --line-2:#eeeeec; --paper:#fdfdfc;
+  --accent:oklch(0.62 0.17 135);          /* darker lime — prints legibly */
+  --accent-bg:oklch(0.62 0.17 135 / 0.12);
+  --font-display:'Space Grotesk','Noto Sans SC',sans-serif;
+  --font-sans:'Noto Sans SC','Space Grotesk',system-ui,sans-serif;
+  --font-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#5a5a5a;font-family:var(--font-sans);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;padding:24px;}
+
+/* toolbar (screen only) */
+.bar{max-width:794px;margin:0 auto 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#fff;font-family:var(--font-mono);font-size:12px;}
+.bar .lang{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:100px;overflow:hidden;}
+.bar .lang button{background:none;border:none;color:rgba(255,255,255,.7);cursor:pointer;padding:5px 12px;font-family:var(--font-mono);font-size:12px;}
+.bar .lang button.active{background:#fff;color:#111;font-weight:700;}
+.bar .pbtn{background:var(--accent);color:#06140a;border:none;cursor:pointer;font-family:var(--font-mono);font-size:12px;font-weight:700;padding:7px 16px;border-radius:100px;letter-spacing:.05em;}
+
+/* page = A4 */
+.page{
+  width:794px;min-height:1123px;margin:0 auto;background:var(--paper);
+  padding:46px 50px 40px;box-shadow:0 12px 50px rgba(0,0,0,.4);
+  position:relative;
+}
+
+/* header */
+.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:18px;}
+.head .name{font-family:var(--font-display);font-weight:700;font-size:46px;line-height:.95;letter-spacing:-.02em;}
+.head .role{font-family:var(--font-display);font-weight:500;font-size:15px;color:var(--ink-2);margin-top:7px;}
+.head .role .x{color:var(--accent);font-weight:700;padding:0 .15em;}
+.head .right{text-align:right;font-family:var(--font-mono);font-size:11px;color:var(--ink-2);line-height:1.85;}
+.head .right a{color:var(--ink-2);text-decoration:none;}
+.head .right .status{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:700;margin-bottom:4px;}
+.head .right .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);}
+
+/* summary */
+.summary{font-size:11.5px;color:var(--ink-2);line-height:1.7;margin:16px 0 4px;}
+.summary strong{color:var(--ink);font-weight:600;}
+
+/* two-col body */
+.body{display:grid;grid-template-columns:1fr 290px;gap:34px;margin-top:14px;}
+@media print{.body{gap:30px;}}
+
+.blk{margin-bottom:20px;}
+.blk:last-child{margin-bottom:0;}
+.blk-h{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:13px;}
+.blk-h::before{content:"";width:16px;height:2px;background:var(--accent);}
+
+/* experience */
+.job{margin-bottom:14px;}
+.job:last-child{margin-bottom:0;}
+.job .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+.job .r{font-family:var(--font-display);font-weight:600;font-size:13.5px;}
+.job .d{font-family:var(--font-mono);font-size:10px;color:var(--accent);white-space:nowrap;}
+.job .o{font-size:10.5px;color:var(--ink-3);margin:2px 0 6px;}
+.job ul{list-style:none;display:grid;gap:3px;}
+.job li{font-size:10.5px;color:var(--ink-2);line-height:1.45;padding-left:12px;position:relative;}
+.job li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--ink-3);}
+
+/* projects */
+.prj{margin-bottom:10px;}
+.prj .t{font-size:11.5px;font-weight:600;color:var(--ink);}
+.prj .t span{font-family:var(--font-mono);font-size:9px;color:var(--accent);font-weight:400;}
+.prj .x{font-size:10px;color:var(--ink-2);line-height:1.45;margin-top:2px;}
+
+/* sidebar */
+.side .blk-h{font-size:9.5px;}
+.kv{font-size:10.5px;color:var(--ink-2);line-height:1.7;}
+.kv b{color:var(--ink);font-weight:600;}
+.tags{display:flex;flex-wrap:wrap;gap:4px;}
+.tag{font-family:var(--font-mono);font-size:9px;border:1px solid var(--line);padding:3px 7px;color:var(--ink-2);}
+.tag.hot{background:var(--accent-bg);border-color:transparent;color:var(--accent);font-weight:700;}
+.skillset{margin-bottom:11px;}
+.skillset .h{font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px;}
+.skillset .l{font-size:10.5px;color:var(--ink);line-height:1.55;}
+.certrow{display:flex;flex-wrap:wrap;gap:5px;}
+.cert{font-family:var(--font-mono);font-size:9.5px;border:1px solid var(--line);padding:4px 8px;color:var(--ink-2);}
+.cert b{color:var(--accent);}
+
+@page{size:A4;margin:0;}
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.bar{display:none !important;}
+.page{break-after:page;break-inside:avoid;}
+.page:last-of-type{break-after:auto;}
+.lang-mark{position:absolute;top:46px;right:50px;font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--ink-3);text-transform:uppercase;}
+@media print{
+  body{background:#fff;padding:0;}
+  .bar{display:none;}
+  .page{box-shadow:none;width:100%;min-height:auto;margin:0;padding:14mm 14mm 10mm;}
+  a{color:inherit;}
+  *,*::before,*::after{animation-duration:.001s !important;animation-delay:-99s !important;transition-duration:0s !important;}
+}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="lang" id="lt">
+    <button data-lang="zh" class="active">中</button>
+    <button data-lang="en">EN</button>
+  </div>
+  <button class="pbtn" onclick="window.print()" data-en="⎙  Print / Save PDF">⎙  打印 / 存为 PDF</button>
+</div>
+
+<div class="page">
+  <div class="head">
+    <div>
+      <div class="name"><span data-en="LIU JUN">刘俊</span></div>
+      <div class="role"><span data-en="AI Product Expert">AI 产品专家</span><span class="x">×</span><span data-en="Full-Stack Engineer">全栈开发工程师</span></div>
+    </div>
+    <div class="right">
+      <div class="status"><span data-en="Open to AI Product roles">求职 · AI 产品方向</span></div>
+      <div>☏ 158****8967</div>
+      <div><a href="mailto:44490661@qq.com">44490661@qq.com</a></div>
+      <div><a href="https://github.com/sunboygavin">github.com/sunboygavin</a></div>
+      <div><a href="https://www.findyou.live">findyou.live</a> · <span data-en="Chengdu">成都</span></div>
+    </div>
+  </div>
+
+  <p class="summary" data-en="A technical product person with <strong>15+ years in telecom</strong> — lived through 2G/3G to 5G and legacy OSS to SDN/NFV cloud-network convergence. Now an AI builder with <strong>fast AI-coding ability</strong>: independently shipped NED (an AI-native ops CLI for network equipment) and the Findyou AI digital-workforce platform, end-to-end. <strong>Strong telecom knowledge × strong AI ability</strong> — on the path to becoming a telecom-domain super-individual."><strong>深耕通信行业 15 年+</strong> 的技术产品人，亲历 2G/3G 到 5G、传统网管到 SDN/NFV 云网融合的全程技术演进。如今转身为 AI builder，<strong>具备快速 AI Coding 能力</strong>，独立交付 NED（网络设备 AI 运维 CLI）与 Findyou 企业级 AI 数字员工平台。<strong>扎实的通信知识 × 强劲的 AI 能力</strong>，正在成为一名「通信领域的超级个体」。</p>
+
+  <div class="body">
+    <!-- main -->
+    <div class="main">
+      <div class="blk">
+        <div class="blk-h" data-en="Experience">工作经历</div>
+
+        <div class="job">
+          <div class="top"><span class="r" data-en="SDN Controller Product Manager">SDN 控制器产品经理</span><span class="d">2020.04 – <span data-en="Now">至今</span></span></div>
+          <div class="o" data-en="Bestpay BOCO Inter-Telecom">某通信科技公司A</div>
+          <ul>
+            <li data-en="Defined the company's SDN controller architecture and the roadmap from legacy OSS to cloud-network convergence.">定义公司 SDN 控制器产品整体架构，制定从传统网管向云网融合演进的产品路线图</li>
+            <li data-en="Owned the full product lifecycle; tracked AI in network-autonomy and explored AI-empowered operations.">管控产品全生命周期，并持续探索 AI 赋能网络运维与自治的可行性</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="top"><span class="r" data-en="Product / Project Manager">产品经理 / 项目经理</span><span class="d">2015.12 – 2020.04</span></div>
+          <div class="o" data-en="Nanjing 某通信科技公司B">某通信科技公司B</div>
+          <ul>
+            <li data-en="Led Sichuan Telecom's intelligent-OSS collection adaptation &amp; big-data platform — unified collection across siloed systems.">主导四川电信智能网管采集适配及大数据中心平台，实现烟囱化系统的统一采集</li>
+            <li data-en="Built enterprise-line auto-provisioning (VPN / internet / cloud line); designed MySQL + Redis models.">负责政企专线自动开通系统，设计 MySQL + Redis 数据模型与内外部接口</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="top"><span class="r" data-en="Product / Project Manager">产品经理 / 项目经理</span><span class="d">2014.06 – 2015.12</span></div>
+          <div class="o" data-en="某通信科技公司C (China)">某通信科技公司C</div>
+          <ul>
+            <li data-en="Built Sichuan Telecom's end-to-end access adaptation platform, managing OLT elements directly.">负责四川电信端到端接入适配平台，直接管理 OLT 网元实现采集与控制</li>
+            <li data-en="Integrated AAA / ITMS / IPTV into a unified end-to-end operations platform.">整合 AAA、ITMS、IPTV 等多平台能力，建立统一综合操作平台</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="top"><span class="r" data-en="Tech Support / Maintenance Manager">技术支持 / 维护经理</span><span class="d">2010.01 – 2014.06</span></div>
+          <div class="o" data-en="某通信科技公司D., Ltd.">某通信科技公司D</div>
+          <ul>
+            <li data-en="Owned Sichuan Mobile's wireless-optimization platform: 2G/3G/4G performance, config &amp; MR analytics for MIMO / antenna tuning.">负责四川移动无线网优平台，覆盖 2G/3G/4G 性能、配置、MR 采集分析，支撑 MIMO 与天线优化</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="top"><span class="r" data-en="Design Engineer">设计员</span><span class="d">2007.03 – 2008.01</span></div>
+          <div class="o" data-en="Wuhan Telecom Planning &amp; Design Institute">某通信规划设计院</div>
+          <ul>
+            <li data-en="Network planning &amp; design — technical plans and drawings; foundation for a telecom career.">参与通信网络规划设计，输出技术方案与设计图纸</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-h" data-en="Selected Projects">代表项目</div>
+        <div class="prj"><div class="t" data-en="NED — AI-Native Ops CLI for Network Equipment <span>2025 · 100% solo · open source</span>">NED — 网络设备 AI 运维总管 CLI <span>2025 · 100% 独立 · 开源</span></div><div class="x" data-en="Gives traditional routers/switches native AI ops. Agent Loop adapted from Claude Code: NL intent → vendor commands (Huawei/ZTE/H3C/Nokia) → safe exec over SSH jump host. TypeScript, multi-model (Claude/GPT/Gemini/Ollama), config-mode safety. The clearest AI × Telecom proof.">为传统路由/交换机赋予 AI 原生运维。基于 Claude Code 改造的 Agent Loop：自然语言意图 → 厂家命令（华为/中兴/H3C/Nokia）→ SSH 跳板机安全执行。TypeScript、多模型、配置模式安全。AI × 通信最有力的证明。</div></div>
+        <div class="prj"><div class="t" data-en="Findyou — Enterprise AI Digital-Workforce Platform <span>2024 · 100% solo</span>">Findyou 企业级 AI 数字员工平台 <span>2024 · 100% 独立</span></div><div class="x" data-en="8 role-based AI employees, cloud SaaS + on-prem dual-track, DeepSeek-powered streaming chat. Full-stack Python/Flask/SQLite/JWT/SSE — requirements to ops, ~3K LOC in 2 weeks.">8 大岗位 AI 数字员工，云上 SaaS + 内网私有化双轨，基于 DeepSeek 流式对话。全栈 Python/Flask/SQLite/JWT/SSE，需求到运维，2 周约 3K 行代码。</div></div>
+        <div class="prj"><div class="t" data-en="SDN Controller — Definition &amp; Evolution <span>2020–now</span>">SDN 控制器产品定义与演进 <span>2020–至今</span></div><div class="x" data-en="Network cloudification, cloud-network + WAN convergence, unified resource definition, intelligent E2E path / SLA control; iterated to 5G transport &amp; cloud lines.">网络云化、云网与广域网融合，资源统一封装，端到端路径与 SLA 智能控制，迭代支持 5G 承载与云专线。</div></div>
+        <div class="prj"><div class="t" data-en="Intelligent OSS Collection · Auto-Provisioning · Wireless Optimization <span>2010–2020</span>">智能网管采集 · 专线自动开通 · 无线网优 <span>2010–2020</span></div><div class="x" data-en="Unified collection + network big-data platform (3-layer decoupling); enterprise-line auto path/IP/VLAN orchestration; 2G/3G/4G MR analytics for base-station optimization.">统一采集 + 网络大数据平台（三层解耦）；政企专线自动算路/IP/VLAN 编排；2G/3G/4G MR 分析支撑基站优化。</div></div>
+      </div>
+    </div>
+
+    <!-- sidebar -->
+    <div class="side">
+      <div class="blk">
+        <div class="blk-h" data-en="AI Core">AI 核心能力</div>
+        <div class="tags">
+          <span class="tag hot">LLM App Dev</span><span class="tag hot">Prompt Eng.</span><span class="tag hot">RAG</span>
+          <span class="tag">AI Agent</span><span class="tag">ReAct / CoT</span><span class="tag">Function Calling</span>
+          <span class="tag">Fine-tune · LoRA</span><span class="tag">vLLM / Ollama</span><span class="tag">AIOps</span>
+          <span class="tag">AI×Telecom</span><span class="tag">AI Product</span>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-h" data-en="Skills">技能栈</div>
+        <div class="skillset"><div class="h" data-en="Programming">编程</div><div class="l">Python · Shell · Perl · SQL · HTML/CSS/JS</div></div>
+        <div class="skillset"><div class="h" data-en="Data / Middleware">数据 / 中间件</div><div class="l">MySQL · Oracle · Redis · Hadoop · OpenStack · FAISS/Milvus</div></div>
+        <div class="skillset"><div class="h" data-en="Telecom Network">通信网络</div><div class="l">SDN/NFV · 5G Transport · OTN/SDH/WDM · PON/OLT · CDN/IDC</div></div>
+        <div class="skillset"><div class="h" data-en="Product / Mgmt">产品 / 管理</div><div class="l" data-en="Requirements · Architecture · PMP · ACP · Axure">需求分析 · 架构设计 · PMP · ACP · Axure</div></div>
+        <div class="skillset"><div class="h" data-en="Tools">工具</div><div class="l">Git · Docker · Linux · Claude/OpenAI API · Flask/FastAPI</div></div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-h" data-en="Certifications">认证</div>
+        <div class="certrow">
+          <span class="cert"><b>★</b> PMP</span>
+          <span class="cert"><b>★</b> ACP</span>
+          <span class="cert"><b>AI</b> <span data-en="Google AI Engineer">Google AI 工程师</span></span>
+          <span class="cert"><b>AI</b> <span data-en="MIIT AI Engineer">工信部 AI 工程师</span></span>
+        </div>
+      </div>
+
+      <div class="blk">
+        <div class="blk-h" data-en="Education">教育</div>
+        <div class="kv"><b data-en="Wuhan Univ. of Sci. &amp; Tech.">武汉科技大学</b><br><span data-en="B.Eng., Electronic &amp; Information Engineering">本科 · 电子信息工程（工学学士）</span><br>CET-4 · <span data-en="15+ yrs experience">15 年+ 经验</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function swap(root, en){
+    root.querySelectorAll('[data-en]').forEach(function(el){
+      if(en) el.innerHTML = el.getAttribute('data-en');
+    });
+    root.querySelector('.lang-mark').textContent = en ? 'EN' : '中文';
+  }
+  var zh = document.querySelector('.page');
+  // add language markers
+  var m1 = document.createElement('div'); m1.className='lang-mark'; m1.textContent='中文'; zh.appendChild(m1);
+  // clone for English page
+  var en = zh.cloneNode(true);
+  document.body.appendChild(en);
+  swap(en, true);
+  document.documentElement.lang='zh-CN';
+
+  // auto-print → save as PDF
+  addEventListener('load', function(){
+    (async function(){
+      try{ await document.fonts.ready; }catch(e){}
+      var imgs = Array.from(document.images).filter(function(i){return !i.complete;});
+      await Promise.race([
+        Promise.allSettled(imgs.map(function(i){return i.decode();})),
+        new Promise(function(r){setTimeout(r,8000);})
+      ]);
+      setTimeout(function(){ window.print(); }, 500);
+    })();
+  });
+})();
+</script>
+</body>
+</html>
