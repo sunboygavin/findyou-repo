@@ -11,6 +11,10 @@
 </head>
 <body>
 
+<!-- ambient aurora background -->
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
 <!-- ===================== NAV ===================== -->
 <nav class="nav">
   <a class="brand" href="#top"><b>LIU&nbsp;JUN</b><span class="tag">/&gt;</span></a>
@@ -33,17 +37,25 @@
 <!-- ===================== HERO ===================== -->
 <header class="hero wrap" id="top" data-screen-label="Hero">
   <div class="status"><span class="dot"></span><span data-en="Open to AI Product roles">正在寻找 AI 产品方向机会</span></div>
-  <h1 class="hero-name"><span data-en="LIU JUN" class="en-name">刘 俊</span></h1>
+  <h1 class="hero-name glitch"><span data-en="LIU JUN" class="en-name">刘 俊</span></h1>
   <div class="hero-role"><span data-en="AI Product Expert">AI 产品专家</span><span class="x">×</span><span data-en="Full-Stack Engineer">全栈开发工程师</span></div>
   <p class="hero-lead" data-en="15+ years in telecom &amp; networking — from legacy OSS to SDN/NFV cloud-network convergence, now into AI agent applications. Fast AI-coding ability: independently shipped a full-stack enterprise AI digital-workforce platform.">15 年+ 通信与网络领域深耕，从传统网管到 SDN/NFV 云网融合，再到 AI 智能体应用。具备快速 AI Coding 能力，独立完成企业级 AI 数字员工平台全栈开发。</p>
 
   <div class="stats">
-    <div class="stat"><div class="v"><em>15</em>+</div><div class="k" data-en="Years in industry">年行业经验</div></div>
-    <div class="stat"><div class="v"><em>6</em>+</div><div class="k" data-en="Major deliveries">大型项目交付</div></div>
-    <div class="stat"><div class="v"><em>8</em></div><div class="k" data-en="AI digital staff">AI 数字员工</div></div>
-    <div class="stat"><div class="v"><em>2</em></div><div class="k" data-en="Int'l certifications">国际认证</div></div>
+    <div class="stat"><div class="v"><em class="count" data-to="15">0</em>+</div><div class="k" data-en="Years in industry">年行业经验</div></div>
+    <div class="stat"><div class="v"><em class="count" data-to="6">0</em>+</div><div class="k" data-en="Major deliveries">大型项目交付</div></div>
+    <div class="stat"><div class="v"><em class="count" data-to="8">0</em></div><div class="k" data-en="AI digital staff">AI 数字员工</div></div>
+    <div class="stat"><div class="v"><em class="count" data-to="2">0</em></div><div class="k" data-en="Int'l certifications">国际认证</div></div>
   </div>
 </header>
+
+<!-- keyword marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>AI × TELECOM</span><i>◆</i><span>SUPER-INDIVIDUAL</span><i>◆</i><span>AI CODING</span><i>◆</i><span>SDN / NFV</span><i>◆</i><span>AGENT LOOP</span><i>◆</i><span>RAG</span><i>◆</i><span>15 YEARS</span><i>◆</i><span>FULL-STACK</span><i>◆</i><span>NED</span><i>◆</i><span>FINDYOU</span><i>◆</i>
+    <span>AI × TELECOM</span><i>◆</i><span>SUPER-INDIVIDUAL</span><i>◆</i><span>AI CODING</span><i>◆</i><span>SDN / NFV</span><i>◆</i><span>AGENT LOOP</span><i>◆</i><span>RAG</span><i>◆</i><span>15 YEARS</span><i>◆</i><span>FULL-STACK</span><i>◆</i><span>NED</span><i>◆</i><span>FINDYOU</span><i>◆</i>
+  </div>
+</div>
 
 <!-- ===================== ABOUT ===================== -->
 <section class="section" id="about" data-screen-label="About">
@@ -192,7 +204,7 @@
   <div class="wrap">
     <div class="eyebrow reveal"><span class="num">03</span> / <span data-en="AI Coding Showcase">AI Coding Showcase</span></div>
     <h2 class="s-title reveal"><span data-en="AI Coding in Practice">AI Coding 实战案例</span></h2>
-    <p class="s-sub reveal" data-en="Two flagship builds — a full-stack AI SaaS, and an AI-native operations CLI for telecom network equipment.">两个旗舰作品 —— 一个全栈 AI SaaS，一个面向通信网络设备的 AI 原生运维 CLI。</p>
+    <p class="s-sub reveal" data-en="Three flagship builds — a full-stack AI SaaS, an AI-native ops CLI for telecom equipment, and a white-box NE with C source-level modification.">三个旗舰作品 —— 全栈 AI SaaS、通信设备 AI 原生运维 CLI、C 源码级改造的白盒网元。</p>
 
     <div class="case-tag reveal" style="margin-top:48px"><span data-en="Flagship 01 · Live SaaS">旗舰作品 01 · 线上 SaaS</span></div>
     <div class="proj-hero reveal">
@@ -245,7 +257,13 @@ EMPLOYEE_PROMPTS = {
       <div class="feat"><div class="ix">F4</div><h5 data-en="Responsive Front-end">响应式前端</h5><p data-en="Pure HTML/CSS/JS, Apple-style design, full mobile support.">纯 HTML/CSS/JS 实现，Apple 风格设计，完美适配移动端。</p></div>
     </div>
 
-    <button type="button" class="demo-btn reveal" data-demo="demos/findyou-demo.html" data-demo-title="Findyou"><span class="play">▶</span> <span data-en="View Findyou demo">查看 Findyou 演示</span></button>
+    <div class="demo-wrap reveal">
+      <a class="demo-btn" href="demos/findyou-demo.html"><span class="play">▶</span> <span data-en="View Findyou demo">查看 Findyou 演示</span></a>
+      <div class="demo-pop" aria-hidden="true">
+        <div class="pop-head"><span class="d"></span><span data-en="Live preview · click to open">实时预览 · 点击按钮全屏</span></div>
+        <div class="pop-body"><iframe data-src="demos/findyou-demo.html" title="Findyou demo preview" tabindex="-1" loading="lazy"></iframe></div>
+      </div>
+    </div>
 
     <!-- ===== NED — AI × Telecom flagship ===== -->
     <div class="case-tag reveal" style="margin-top:88px;padding-top:64px;border-top:1px solid var(--line-2)"><span data-en="Flagship 02 · AI × Telecom">旗舰作品 02 · AI × 通信</span></div>
@@ -301,7 +319,71 @@ toDisplayCommand(cmd: string): string {
       <div class="feat"><div class="ix">N4</div><h5 data-en="Agent Loop + Multi-model">Agent Loop · 多模型</h5><p data-en="Sense-decide-act loop with Tool Calling; switch across Claude/GPT/Gemini/Ollama.">感知-决策-执行循环 + Tool Calling，Claude/GPT/Gemini/Ollama 可切换。</p></div>
     </div>
 
-    <button type="button" class="demo-btn reveal" data-demo="demos/ned-demo.html" data-demo-title="NED"><span class="play">▶</span> <span data-en="Watch NED workflow replay">观看 NED 工作流回放</span></button>
+    <div class="demo-wrap reveal">
+      <a class="demo-btn" href="demos/ned-demo.html"><span class="play">▶</span> <span data-en="Watch NED workflow replay">观看 NED 工作流回放</span></a>
+      <div class="demo-pop" aria-hidden="true">
+        <div class="pop-head"><span class="d"></span><span data-en="Live preview · click to open">实时预览 · 点击按钮全屏</span></div>
+        <div class="pop-body"><iframe data-src="demos/ned-demo.html" title="NED demo preview" tabindex="-1" loading="lazy"></iframe></div>
+      </div>
+    </div>
+
+    <!-- ===== WhiteBox NE — flagship 03 ===== -->
+    <div class="case-tag reveal" style="margin-top:88px;padding-top:64px;border-top:1px solid var(--line-2)"><span data-en="Flagship 03 · C Source-level">旗舰作品 03 · C 源码级改造</span></div>
+    <div class="proj-hero reveal">
+      <div class="showcase-head">
+        <span class="live"><span class="dot"></span><span data-en="Open source · C / FRRouting">开源 · C / FRRouting</span></span>
+        <span>·</span>
+        <span data-en="Production-grade · MIT">生产级 · MIT</span>
+        <span>·</span>
+        <span>github.com/sunboygavin/whitebox-ne</span>
+      </div>
+      <h3>WhiteBox NE — <span data-en="White-box Network Element (FRR source-level)">白盒网元（FRR 源码级改造）</span></h3>
+      <p data-en="A production-grade white-box NE built on the FRRouting stack with C source-level modification: native Huawei-style CLI (system-view / display / save), SRv6 and BGP Flowspec core logic; custom SNMP AgentX subagent, Netconf/YANG + OpenConfig standard interfaces; multi-stage Docker build with a full Prometheus + Grafana + Loki monitoring stack. AI-assisted coding drove the C-level FRR modification — telecom depth × AI speed, ready for x86 / white-box switch hardware.">基于 FRRouting 协议栈的生产级白盒网元，C 源码级改造：原生支持华为风格 CLI（system-view / display / save）、SRv6 与 BGP Flowspec 核心逻辑；自定义 SNMP AgentX 子代理、Netconf/YANG + OpenConfig 标准化接口；Docker 多阶段构建 + Prometheus/Grafana/Loki 完整监控栈。借助 AI Coding 完成 FRR C 源码改造 —— 通信纵深 × AI 速度，具备部署于 x86 / 白盒交换机的条件。</p>
+      <div class="tech-row">
+        <span class="chip solid">FRRouting 8.1</span><span class="chip solid">C</span><span class="chip solid">SRv6</span><span class="chip solid">BGP Flowspec</span><span class="chip solid">SNMP AgentX</span><span class="chip solid">OpenConfig</span><span class="chip solid">Docker</span>
+      </div>
+
+      <div class="proj-stats">
+        <div class="ps"><div class="v">3<span style="font-size:.5em" data-en="planes">面</span></div><div class="k" data-en="Control · Mgmt · Fwd">控制 · 管理 · 转发</div></div>
+        <div class="ps"><div class="v">180MB</div><div class="k" data-en="Image, −25%">镜像体积 −25%</div></div>
+        <div class="ps"><div class="v">4+</div><div class="k" data-en="Protocols">OSPF/BGP/SRv6/FS</div></div>
+        <div class="ps"><div class="v">100%</div><div class="k" data-en="Tests passed">全量测试通过</div></div>
+      </div>
+    </div>
+
+    <div class="code-wrap reveal">
+      <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span>src/frr_core/lib/command.c — Huawei-style CLI (native)</span></div>
+<pre><span class="c">// C 源码级注册华为风格命令 —— 编译后成为 FRR 原生能力</span>
+<span class="k">DEFUN</span> (system_view, system_view_cmd,
+       <span class="s">"system-view"</span>,
+       <span class="s">"Enter system view (Huawei VRP style)\n"</span>)
+{
+    <span class="k">return</span> cmd_configure_terminal(self, vty, argc, argv);
+}
+
+<span class="c">// display → show 原生映射：display bgp peer / display ip routing-table ...</span>
+<span class="k">DEFUN</span> (display_cmd_hw, display_cmd,
+       <span class="s">"display &lt;bgp|ospf|vrrp|ip&gt; ..."</span>,
+       <span class="s">"Huawei-style display commands\n"</span>)
+{
+    <span class="k">return</span> cmd_show_dispatch(self, vty, argc, argv);  <span class="c">// 复用 FRR 内部 API</span>
+}</pre>
+    </div>
+
+    <div class="feat-grid reveal">
+      <div class="feat"><div class="ix">W1</div><h5 data-en="Huawei-style CLI (C-level)">华为风格 CLI（C 源码级）</h5><p data-en="system-view / display / save registered natively in lib/command.c — VRP experience on open source.">system-view / display / save 在 lib/command.c 原生注册，开源栈上的 VRP 操作体验。</p></div>
+      <div class="feat"><div class="ix">W2</div><h5 data-en="SRv6 · BGP Flowspec">SRv6 · BGP Flowspec</h5><p data-en="Locator/SID handling in zebra/srv6.c; Flowspec rule parsing &amp; install in bgpd.">zebra/srv6.c 实现 Locator/SID 处理，bgpd 实现 Flowspec 规则解析与下发。</p></div>
+      <div class="feat"><div class="ix">W3</div><h5 data-en="Standard mgmt interfaces">标准管理接口</h5><p data-en="SNMP AgentX custom subagent, Netconf/YANG + OpenConfig, Flask web UI.">SNMP AgentX 自研子代理、Netconf/YANG + OpenConfig、Flask Web 管理界面。</p></div>
+      <div class="feat"><div class="ix">W4</div><h5 data-en="Full observability stack">完整可观测栈</h5><p data-en="Prometheus exporter, Grafana dashboards, Loki structured JSON logs — one-command deploy.">Prometheus Exporter + Grafana 仪表盘 + Loki 结构化日志，一键部署。</p></div>
+    </div>
+
+    <div class="demo-wrap reveal">
+      <a class="demo-btn" href="demos/whitebox-demo.html"><span class="play">▶</span> <span data-en="Watch WhiteBox NE demo">观看白盒网元演示</span></a>
+      <div class="demo-pop" aria-hidden="true">
+        <div class="pop-head"><span class="d"></span><span data-en="Live preview · click to open">实时预览 · 点击按钮全屏</span></div>
+        <div class="pop-body"><iframe data-src="demos/whitebox-demo.html" title="WhiteBox NE demo preview" tabindex="-1" loading="lazy"></iframe></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -314,20 +396,32 @@ toDisplayCommand(cmd: string): string {
 
     <div class="timeline reveal" style="margin-top:52px">
       <div class="tl-item now">
+        <div class="tl-top"><div class="tl-role" data-en="Independent AI Developer · Super-Individual Practice">AI 独立开发者 · 超级个体实践</div><div class="tl-date">2024 — <span data-en="Present">至今</span></div></div>
+        <div class="tl-org" data-en="NED · Findyou · AI engineering practice (alongside full-time role)">NED · Findyou · AI 工程实践（与本职并行）</div>
+        <ul class="tl-list">
+          <li data-en="Reverse-engineered the Claude Code agent harness at source level — mastering enterprise harness engineering: Agent Loop scheduling, tool orchestration, context compression, permission guardrails and multi-model routing; shipped claude-web to bring the harness to the browser.">源码级逆向解析 Claude Code Agent Harness，掌握企业级 Harness 工程核心：Agent Loop 调度、Tool 编排、上下文压缩、权限护栏、多模型路由，并以 claude-web 完成 Harness 的 Web 化改造</li>
+          <li data-en="Adapted Claude Code source into NED — giving Huawei/ZTE/H3C/Nokia network gear natural-language AI operations (Agent Loop + Tool Calling + SSH executor).">基于 Claude Code 源码改造 NED，为华为/中兴/H3C/Nokia 设备赋予自然语言 AI 运维能力（Agent Loop + Tool Calling + SSH 执行器）</li>
+          <li data-en="Solo-shipped Findyou, an enterprise AI digital-workforce SaaS — 8 AI roles, auth, subscriptions, streaming chat — requirements to ops in 2 weeks.">独立交付 Findyou 企业级 AI 数字员工 SaaS —— 8 大 AI 角色、认证、订阅、流式对话，从需求到运维 2 周完成</li>
+          <li data-en="Built WhiteBox NE: FRR C source-level modification — native Huawei-style CLI, SRv6/Flowspec, SNMP/OpenConfig — a production-grade white-box network element.">打造 WhiteBox NE 白盒网元：FRR C 源码级改造，原生华为风格 CLI、SRv6/Flowspec、SNMP/OpenConfig 标准接口</li>
+          <li data-en="Built a reusable AI delivery methodology: prompt engineering, RAG knowledge bases, agent workflow decomposition, AI-coding pipelines.">沉淀可复用的 AI 交付方法论：Prompt Engineering、RAG 知识库、Agent 工作流拆解、AI Coding 流水线</li>
+        </ul>
+      </div>
+      <div class="tl-item now">
         <div class="tl-top"><div class="tl-role" data-en="SDN Controller Product Manager">SDN 控制器产品经理</div><div class="tl-date">2020.04 — <span data-en="Present">至今</span></div></div>
         <div class="tl-org" data-en="Bestpay BOCO Inter-Telecom · Telecom / Network Equipment">某通信科技公司A · 通信/电信/网络设备</div>
         <ul class="tl-list">
           <li data-en="Defined the overall SDN controller architecture and the roadmap from legacy OSS to cloud-network convergence.">定义公司 SDN 控制器产品整体架构，制定从传统网管向云网融合演进的产品路线图</li>
           <li data-en="Owned the full product lifecycle, co-designing iterable architecture with R&amp;D.">管控产品全生命周期，与研发团队共同设计满足迭代需求的整体架构</li>
           <li data-en="Translated customers' digital-transformation needs into precise specs and product plans.">深入理解客户数字化转型需求，形成精准的需求文档与产品方案</li>
-          <li data-en="Tracked AI in network-autonomy and explored AI-empowered network operations.">持续跟踪 AI 在网络自治领域的前沿进展，探索 AI 赋能网络运维的可行性</li>
+          <li data-en="Drive AI into network operations: validated LLM + Agent scenarios for alarm root-cause analysis, config generation and intent-based networking on the controller roadmap.">推动 AI 在网络运维落地：验证 LLM + Agent 在告警根因分析、配置生成、意图网络等场景的可行性，并纳入控制器演进路线</li>
+          <li data-en="Introduced AI-coding workflows into product work — requirements analysis, prototyping and doc generation — significantly compressing iteration cycles.">将 AI Coding 工作流引入产品工作 —— 需求分析、原型设计、文档生成，显著压缩迭代周期</li>
         </ul>
       </div>
       <div class="tl-item">
         <div class="tl-top"><div class="tl-role" data-en="Product / Project Manager">产品经理 / 项目经理</div><div class="tl-date">2015.12 — 2020.04</div></div>
         <div class="tl-org" data-en="Nanjing 某通信科技公司B · Telecom / Network Equipment">某通信科技公司B · 通信/电信/网络设备</div>
         <ul class="tl-list">
-          <li data-en="Led Sichuan Telecom's intelligent-OSS collection adaptation and big-data platform — unifying collection across siloed systems.">主导四川电信智能网管采集适配及大数据中心平台建设，实现烟囱化系统的统一采集</li>
+          <li data-en="Led Sichuan Telecom's intelligent-OSS collection adaptation and big-data platform — unifying collection across siloed systems and laying the data foundation for AIOps analytics.">主导四川电信智能网管采集适配及大数据中心平台建设，实现烟囱化系统的统一采集，为后续 AIOps 智能分析奠定数据底座</li>
           <li data-en="Built the auto-provisioning system for enterprise lines (VPN, internet line, cloud line).">负责政企专线自动开通征询系统，实现 VPN、互联网专线、云专线等业务的自动化开通</li>
           <li data-en="Designed MySQL + Redis data models and internal/external interfaces.">设计关系数据库（MySQL）与内存数据库（Redis）模型，完成内外部接口设计</li>
           <li data-en="Set iteration plans and version-control strategy to ensure on-time delivery.">制定产品迭代计划与版本控制策略，保障项目按期交付</li>
@@ -371,6 +465,12 @@ toDisplayCommand(cmd: string): string {
     <p class="s-sub reveal" data-en="From low-level OSS collection to high-level intelligent analytics — every project a deep fusion of tech and business.">从底层网管采集到上层智能分析，每一个项目都是技术与业务的深度融合。</p>
 
     <div class="proj-grid reveal" style="margin-top:48px">
+      <div class="pcard wide">
+        <div class="ptop"><h3 data-en="Enterprise Agent Harness Engineering — Claude Code source-level practice">企业级 Agent Harness 工程 —— Claude Code 源码级实践</h3><span class="pdate">2025 — <span data-en="Now">至今</span></span></div>
+        <div class="porg">claude-code-sourcemap · claude-web · NED</div>
+        <p data-en="Source-level reverse analysis of the Claude Code agent harness — the six core mechanisms of enterprise harness engineering: Agent Loop scheduling, Tool Calling orchestration, context compression, permission guardrails &amp; dangerous-op interception, multi-model routing, and terminal UI (React Ink). Applied twice at enterprise grade: claude-web brings the harness into the browser (multi-session web UI); NED transplants it into telecom network operations. Full capability to build an enterprise agent harness from scratch.">从源码层逆向解析 Claude Code Agent Harness，吃透企业级 Harness 工程六大核心机制：Agent Loop 调度、Tool Calling 编排、上下文压缩、权限护栏与危险操作拦截、多模型路由、终端 UI（React Ink）。并完成两次企业级落地：claude-web 将 Harness 能力页面化（多会话 Web UI）；NED 将其移植到通信网络运维垂直场景。具备从零构建企业级 Agent Harness 的完整工程能力。</p>
+        <div class="chips"><span class="chip">Agent Loop</span><span class="chip">Tool 编排</span><span class="chip">上下文压缩</span><span class="chip">安全护栏</span><span class="chip">多模型路由</span><span class="chip">React Ink</span></div>
+      </div>
       <div class="pcard">
         <div class="ptop"><h3 data-en="SDN Controller — Definition &amp; Evolution">SDN 控制器产品定义与演进</h3><span class="pdate">2020 — <span data-en="Now">至今</span></span></div>
         <div class="porg" data-en="Bestpay BOCO Inter-Telecom">某通信科技公司A</div>
@@ -449,22 +549,7 @@ toDisplayCommand(cmd: string): string {
   <span data-en="© 2026 Liu Jun · AI Product Expert × Full-Stack Engineer · Creating value through technology">© 2026 刘俊 · AI 产品专家 × 全栈开发工程师 · 用技术创造价值</span>
 </footer>
 
-<button class="print-fab" onclick="window.open('print-pdf.html','_blank')"><span>⎙</span><span data-en="Print / PDF">打印 / PDF</span></button>
-
-<!-- ===================== DEMO MODAL ===================== -->
-<div class="demo-modal" id="demoModal" aria-hidden="true">
-  <div class="demo-modal-backdrop" data-demo-close></div>
-  <div class="demo-modal-dialog" role="dialog" aria-modal="true" aria-label="Demo">
-    <div class="demo-modal-bar">
-      <span class="demo-modal-title" id="demoModalTitle">Demo</span>
-      <div class="demo-modal-actions">
-        <a class="demo-modal-open" id="demoModalOpen" href="#" target="_blank" rel="noopener" data-en="Open in new tab">新窗口打开 ↗</a>
-        <button class="demo-modal-close" type="button" data-demo-close aria-label="Close">✕</button>
-      </div>
-    </div>
-    <iframe class="demo-modal-frame" id="demoModalFrame" title="Demo preview" loading="lazy"></iframe>
-  </div>
-</div>
+<button class="print-fab" onclick="window.open('print.html','_blank')"><span>⎙</span><span data-en="Print / PDF">打印 / PDF</span></button>
 
 <script src="/static/js/resume-app.js"></script>
 </body>

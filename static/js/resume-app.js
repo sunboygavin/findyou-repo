@@ -50,6 +50,50 @@
     document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- scroll progress ---------- */
+  var prog=document.getElementById('progress');
+  if(prog){
+    var onScroll=function(){
+      var h=document.documentElement;
+      var max=h.scrollHeight-h.clientHeight;
+      prog.style.width=(max>0?(h.scrollTop/max)*100:0)+'%';
+    };
+    addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  }
+
+  /* ---------- count-up stats ---------- */
+  var counters=document.querySelectorAll('.count');
+  if(counters.length){
+    if(reduce){
+      counters.forEach(function(c){c.textContent=c.getAttribute('data-to');});
+    }else{
+      var cio=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(!en.isIntersecting)return;
+          var el=en.target, to=+el.getAttribute('data-to'), t0=null;
+          cio.unobserve(el);
+          (function step(ts){
+            if(!t0)t0=ts;
+            var p=Math.min((ts-t0)/1100,1);
+            el.textContent=Math.round(to*(1-Math.pow(1-p,3)));
+            if(p<1)requestAnimationFrame(step);
+          })(performance.now());
+        });
+      },{threshold:.4});
+      counters.forEach(function(c){cio.observe(c);});
+    }
+  }
+
+  /* ---------- demo hover previews: lazy-load iframes ---------- */
+  document.querySelectorAll('.demo-wrap').forEach(function(w){
+    var load=function(){
+      var f=w.querySelector('iframe[data-src]');
+      if(f){ f.src=f.getAttribute('data-src'); f.removeAttribute('data-src'); }
+    };
+    w.addEventListener('mouseenter',load,{once:false});
+    w.addEventListener('focusin',load);
+  });
+
   /* ---------- active nav link ---------- */
   var sections = document.querySelectorAll('section[id], header[id]');
   var navlinks = {};
@@ -68,40 +112,4 @@
     }, { threshold: 0.5 });
     sections.forEach(function (s) { navIO.observe(s); });
   }
-})();
-
-/* ---- Demo modal ---- */
-(function () {
-  var modal = document.getElementById('demoModal');
-  if (!modal) return;
-  var frame = document.getElementById('demoModalFrame');
-  var title = document.getElementById('demoModalTitle');
-  var openLink = document.getElementById('demoModalOpen');
-
-  function open(url, label) {
-    frame.src = url;
-    title.textContent = (label || 'Demo') + ' · Live Demo';
-    openLink.href = url;
-    modal.classList.add('open');
-    modal.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function close() {
-    modal.classList.remove('open');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    frame.src = 'about:blank';
-  }
-
-  document.querySelectorAll('[data-demo]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      open(btn.getAttribute('data-demo'), btn.getAttribute('data-demo-title'));
-    });
-  });
-  modal.querySelectorAll('[data-demo-close]').forEach(function (el) {
-    el.addEventListener('click', close);
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal.classList.contains('open')) close();
-  });
 })();

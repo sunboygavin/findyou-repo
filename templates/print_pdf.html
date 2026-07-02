@@ -35,7 +35,7 @@ body{background:#5a5a5a;font-family:var(--font-sans);color:var(--ink);line-heigh
 }
 
 /* header */
-.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:18px;}
+.head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:14px;}
 .head .name{font-family:var(--font-display);font-weight:700;font-size:46px;line-height:.95;letter-spacing:-.02em;}
 .head .role{font-family:var(--font-display);font-weight:500;font-size:15px;color:var(--ink-2);margin-top:7px;}
 .head .role .x{color:var(--accent);font-weight:700;padding:0 .15em;}
@@ -45,34 +45,34 @@ body{background:#5a5a5a;font-family:var(--font-sans);color:var(--ink);line-heigh
 .head .right .status::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);}
 
 /* summary */
-.summary{font-size:11.5px;color:var(--ink-2);line-height:1.7;margin:16px 0 4px;}
+.summary{font-size:11.5px;color:var(--ink-2);line-height:1.65;margin:12px 0 2px;}
 .summary strong{color:var(--ink);font-weight:600;}
 
 /* two-col body */
 .body{display:grid;grid-template-columns:1fr 290px;gap:34px;margin-top:14px;}
 @media print{.body{gap:30px;}}
 
-.blk{margin-bottom:20px;}
+.blk{margin-bottom:16px;}
 .blk:last-child{margin-bottom:0;}
 .blk-h{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);font-weight:700;display:flex;align-items:center;gap:9px;margin-bottom:13px;}
 .blk-h::before{content:"";width:16px;height:2px;background:var(--accent);}
 
 /* experience */
-.job{margin-bottom:14px;}
+.job{margin-bottom:11px;}
 .job:last-child{margin-bottom:0;}
 .job .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
 .job .r{font-family:var(--font-display);font-weight:600;font-size:13.5px;}
 .job .d{font-family:var(--font-mono);font-size:10px;color:var(--accent);white-space:nowrap;}
 .job .o{font-size:10.5px;color:var(--ink-3);margin:2px 0 6px;}
-.job ul{list-style:none;display:grid;gap:3px;}
-.job li{font-size:10.5px;color:var(--ink-2);line-height:1.45;padding-left:12px;position:relative;}
+.job ul{list-style:none;display:grid;gap:2px;}
+.job li{font-size:10.5px;color:var(--ink-2);line-height:1.38;padding-left:12px;position:relative;}
 .job li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:1px;background:var(--ink-3);}
 
 /* projects */
-.prj{margin-bottom:10px;}
+.prj{margin-bottom:8px;}
 .prj .t{font-size:11.5px;font-weight:600;color:var(--ink);}
 .prj .t span{font-family:var(--font-mono);font-size:9px;color:var(--accent);font-weight:400;}
-.prj .x{font-size:10px;color:var(--ink-2);line-height:1.45;margin-top:2px;}
+.prj .x{font-size:10px;color:var(--ink-2);line-height:1.4;margin-top:2px;}
 
 /* sidebar */
 .side .blk-h{font-size:9.5px;}
@@ -99,7 +99,6 @@ body{background:#5a5a5a;font-family:var(--font-sans);color:var(--ink);line-heigh
   .bar{display:none;}
   .page{box-shadow:none;width:100%;min-height:auto;margin:0;padding:14mm 14mm 10mm;}
   a{color:inherit;}
-  *,*::before,*::after{animation-duration:.001s !important;animation-delay:-99s !important;transition-duration:0s !important;}
 }
 </style>
 </head>
@@ -137,11 +136,20 @@ body{background:#5a5a5a;font-family:var(--font-sans);color:var(--ink);line-heigh
         <div class="blk-h" data-en="Experience">工作经历</div>
 
         <div class="job">
+          <div class="top"><span class="r" data-en="Independent AI Developer · Super-Individual Practice">AI 独立开发者 · 超级个体实践</span><span class="d">2024 – <span data-en="Now">至今</span></span></div>
+          <div class="o" data-en="NED · Findyou · alongside full-time role">NED · Findyou · 与本职并行</div>
+          <ul>
+            <li data-en="Reverse-engineered the Claude Code agent harness (Agent Loop / tool orchestration / context compression / guardrails); adapted it into NED: natural-language AI ops for Huawei/ZTE/H3C/Nokia gear.">源码级逆向 Claude Code Agent Harness（Agent Loop / Tool 编排 / 上下文压缩 / 权限护栏），并改造为 NED：华为/中兴/H3C/Nokia 设备的自然语言 AI 运维</li>
+            <li data-en="Solo-shipped Findyou AI digital-workforce SaaS; built reusable AI delivery methods (Prompt / RAG / Agent workflows).">独立交付 Findyou AI 数字员工 SaaS；沉淀 Prompt / RAG / Agent 工作流等可复用 AI 交付方法</li>
+          </ul>
+        </div>
+
+        <div class="job">
           <div class="top"><span class="r" data-en="SDN Controller Product Manager">SDN 控制器产品经理</span><span class="d">2020.04 – <span data-en="Now">至今</span></span></div>
           <div class="o" data-en="Bestpay BOCO Inter-Telecom">某通信科技公司A</div>
           <ul>
             <li data-en="Defined the company's SDN controller architecture and the roadmap from legacy OSS to cloud-network convergence.">定义公司 SDN 控制器产品整体架构，制定从传统网管向云网融合演进的产品路线图</li>
-            <li data-en="Owned the full product lifecycle; tracked AI in network-autonomy and explored AI-empowered operations.">管控产品全生命周期，并持续探索 AI 赋能网络运维与自治的可行性</li>
+            <li data-en="Drive AI into network ops: validated LLM+Agent for alarm RCA, config generation and intent-based networking; AI-coding workflows compress iteration cycles.">推动 AI 在网络运维落地：验证 LLM+Agent 在告警根因、配置生成、意图网络的应用；AI Coding 工作流显著压缩迭代周期</li>
           </ul>
         </div>
 
@@ -170,21 +178,13 @@ body{background:#5a5a5a;font-family:var(--font-sans);color:var(--ink);line-heigh
             <li data-en="Owned Sichuan Mobile's wireless-optimization platform: 2G/3G/4G performance, config &amp; MR analytics for MIMO / antenna tuning.">负责四川移动无线网优平台，覆盖 2G/3G/4G 性能、配置、MR 采集分析，支撑 MIMO 与天线优化</li>
           </ul>
         </div>
-
-        <div class="job">
-          <div class="top"><span class="r" data-en="Design Engineer">设计员</span><span class="d">2007.03 – 2008.01</span></div>
-          <div class="o" data-en="Wuhan Telecom Planning &amp; Design Institute">某通信规划设计院</div>
-          <ul>
-            <li data-en="Network planning &amp; design — technical plans and drawings; foundation for a telecom career.">参与通信网络规划设计，输出技术方案与设计图纸</li>
-          </ul>
-        </div>
       </div>
 
       <div class="blk">
         <div class="blk-h" data-en="Selected Projects">代表项目</div>
         <div class="prj"><div class="t" data-en="NED — AI-Native Ops CLI for Network Equipment <span>2025 · 100% solo · open source</span>">NED — 网络设备 AI 运维总管 CLI <span>2025 · 100% 独立 · 开源</span></div><div class="x" data-en="Gives traditional routers/switches native AI ops. Agent Loop adapted from Claude Code: NL intent → vendor commands (Huawei/ZTE/H3C/Nokia) → safe exec over SSH jump host. TypeScript, multi-model (Claude/GPT/Gemini/Ollama), config-mode safety. The clearest AI × Telecom proof.">为传统路由/交换机赋予 AI 原生运维。基于 Claude Code 改造的 Agent Loop：自然语言意图 → 厂家命令（华为/中兴/H3C/Nokia）→ SSH 跳板机安全执行。TypeScript、多模型、配置模式安全。AI × 通信最有力的证明。</div></div>
         <div class="prj"><div class="t" data-en="Findyou — Enterprise AI Digital-Workforce Platform <span>2024 · 100% solo</span>">Findyou 企业级 AI 数字员工平台 <span>2024 · 100% 独立</span></div><div class="x" data-en="8 role-based AI employees, cloud SaaS + on-prem dual-track, DeepSeek-powered streaming chat. Full-stack Python/Flask/SQLite/JWT/SSE — requirements to ops, ~3K LOC in 2 weeks.">8 大岗位 AI 数字员工，云上 SaaS + 内网私有化双轨，基于 DeepSeek 流式对话。全栈 Python/Flask/SQLite/JWT/SSE，需求到运维，2 周约 3K 行代码。</div></div>
-        <div class="prj"><div class="t" data-en="SDN Controller — Definition &amp; Evolution <span>2020–now</span>">SDN 控制器产品定义与演进 <span>2020–至今</span></div><div class="x" data-en="Network cloudification, cloud-network + WAN convergence, unified resource definition, intelligent E2E path / SLA control; iterated to 5G transport &amp; cloud lines.">网络云化、云网与广域网融合，资源统一封装，端到端路径与 SLA 智能控制，迭代支持 5G 承载与云专线。</div></div>
+        <div class="prj"><div class="t" data-en="WhiteBox NE — White-box Network Element (FRR source-level) <span>2026 · open source</span>">WhiteBox NE — 白盒网元（FRR 源码级改造） <span>2026 · 开源 · 100% 独立</span></div><div class="x" data-en="Production-grade white-box NE on FRRouting: C-level native Huawei-style CLI, SRv6 / BGP Flowspec, SNMP AgentX, Netconf/YANG + OpenConfig, Docker + Prometheus/Grafana monitoring — AI-assisted C modification.">基于 FRRouting 的生产级白盒网元：C 源码级原生华为风格 CLI、SRv6 / BGP Flowspec、SNMP AgentX、Netconf/YANG + OpenConfig、Docker + Prometheus/Grafana 监控栈，借助 AI Coding 完成 C 级改造。</div></div>
         <div class="prj"><div class="t" data-en="Intelligent OSS Collection · Auto-Provisioning · Wireless Optimization <span>2010–2020</span>">智能网管采集 · 专线自动开通 · 无线网优 <span>2010–2020</span></div><div class="x" data-en="Unified collection + network big-data platform (3-layer decoupling); enterprise-line auto path/IP/VLAN orchestration; 2G/3G/4G MR analytics for base-station optimization.">统一采集 + 网络大数据平台（三层解耦）；政企专线自动算路/IP/VLAN 编排；2G/3G/4G MR 分析支撑基站优化。</div></div>
       </div>
     </div>
@@ -237,23 +237,15 @@ body{background:#5a5a5a;font-family:var(--font-sans);color:var(--ink);line-heigh
     root.querySelector('.lang-mark').textContent = en ? 'EN' : '中文';
   }
   var zh = document.querySelector('.page');
-  // add language markers
   var m1 = document.createElement('div'); m1.className='lang-mark'; m1.textContent='中文'; zh.appendChild(m1);
-  // clone for English page
   var en = zh.cloneNode(true);
   document.body.appendChild(en);
   swap(en, true);
   document.documentElement.lang='zh-CN';
 
-  // auto-print → save as PDF
   addEventListener('load', function(){
     (async function(){
       try{ await document.fonts.ready; }catch(e){}
-      var imgs = Array.from(document.images).filter(function(i){return !i.complete;});
-      await Promise.race([
-        Promise.allSettled(imgs.map(function(i){return i.decode();})),
-        new Promise(function(r){setTimeout(r,8000);})
-      ]);
       setTimeout(function(){ window.print(); }, 500);
     })();
   });

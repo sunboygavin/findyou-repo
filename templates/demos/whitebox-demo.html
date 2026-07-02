@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WhiteBox NE · 白盒网元 — 演示</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0b; --chrome:#141416; --line:rgba(255,255,255,.10);
+  --term-bg:#101019; --term-bg2:#0b0b12;
+  --magenta:#ff5c8a; --green:#5ad67d; --cyan:#5fa8ff; --blue:#6cb6ff;
+  --gray:#c7c7d2; --dim:#74748a; --yellow:#ffc24d; --red:#ff5b6e;
+  --accent:oklch(0.90 0.20 128); --accent-dim:oklch(0.90 0.20 128 / 0.14);
+  --fd:'Space Grotesk','Noto Sans SC',sans-serif;
+  --fs:'Noto Sans SC',sans-serif;
+  --fm:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:#f4f4f3;font-family:var(--fs);min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;padding:28px 18px 60px;
+  background-image:radial-gradient(rgba(255,255,255,.03) 1px,transparent 1px);background-size:38px 38px;}
+::selection{background:var(--accent);color:#0a0a0b;}
+a{color:inherit;text-decoration:none;}
+
+.top{width:100%;max-width:1080px;display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:16px;flex-wrap:wrap;}
+.back{font-family:var(--fm);font-size:12px;letter-spacing:.1em;color:var(--dim);display:inline-flex;align-items:center;gap:8px;transition:color .2s;}
+.back:hover{color:var(--accent);}
+.title-wrap{text-align:right;}
+.title-wrap h1{font-family:var(--fd);font-weight:700;font-size:clamp(20px,3vw,30px);letter-spacing:-.02em;}
+.title-wrap p{font-family:var(--fm);font-size:11.5px;color:var(--dim);letter-spacing:.04em;margin-top:4px;}
+
+.intro{width:100%;max-width:1080px;border:1px solid var(--line);background:var(--chrome);padding:18px 22px;margin-bottom:18px;display:flex;gap:18px;align-items:flex-start;}
+.intro .badge{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:.12em;color:#0a0a0b;background:var(--accent);padding:5px 10px;white-space:nowrap;margin-top:2px;}
+.intro p{font-size:13.5px;line-height:1.7;color:var(--gray);}
+.intro p b{color:#fff;font-weight:600;} .intro p .lime{color:var(--accent);}
+
+.win{width:100%;max-width:1080px;border:1px solid var(--line);background:var(--term-bg);box-shadow:0 30px 80px rgba(0,0,0,.55);overflow:hidden;}
+.bar{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--chrome);border-bottom:1px solid var(--line);}
+.lights{display:flex;gap:7px;}
+.lights i{width:12px;height:12px;border-radius:50%;display:inline-block;}
+.lights i:nth-child(1){background:#ff5f57;} .lights i:nth-child(2){background:#febc2e;} .lights i:nth-child(3){background:#28c840;}
+.bar .name{font-family:var(--fm);font-size:12px;color:var(--dim);letter-spacing:.04em;}
+.bar .chap{margin-left:auto;display:flex;gap:6px;}
+.bar .chap span{font-family:var(--fm);font-size:10.5px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--line);padding:4px 9px;border-radius:100px;transition:all .3s;}
+.bar .chap span.on{color:#0a0a0b;background:var(--accent);border-color:transparent;font-weight:700;}
+
+#screen{height:min(64vh,620px);overflow-y:auto;padding:20px 22px 40px;font-family:var(--fm);font-size:13px;line-height:1.62;color:var(--gray);scroll-behavior:smooth;}
+#screen::-webkit-scrollbar{width:9px;} #screen::-webkit-scrollbar-thumb{background:#26263a;border-radius:8px;}
+#screen .ln{white-space:pre-wrap;word-break:break-word;}
+.cmd{color:var(--magenta);} .ok{color:var(--green);} .cy{color:var(--cyan);font-weight:600;}
+.bl{color:var(--blue);} .ip{color:var(--magenta);} .dim{color:var(--dim);} .warn{color:var(--yellow);}
+.red{color:var(--red);} .wt{color:#eef;} .gn{color:var(--green);}
+.prompt{color:var(--magenta);font-weight:600;}
+.hw{color:var(--accent);font-weight:600;}
+.cursor{display:inline-block;width:8px;height:15px;background:var(--accent);vertical-align:-2px;animation:bl 1s steps(1) infinite;margin-left:1px;}
+@keyframes bl{50%{opacity:0;}}
+
+.report{border:1px solid #2a2a40;background:var(--term-bg2);margin:10px 0;padding:22px 24px;font-family:var(--fs);}
+.report h2{font-family:var(--fd);font-weight:700;font-size:19px;color:#fff;display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.report h2 .tag{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:.1em;color:#0a0a0b;background:var(--accent);padding:3px 8px;}
+.report .meta{font-family:var(--fm);font-size:11px;color:var(--dim);margin-bottom:18px;}
+.report h3{font-family:var(--fm);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:22px 0 12px;display:flex;align-items:center;gap:9px;}
+.report h3::before{content:"";width:16px;height:2px;background:var(--accent);}
+.report table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:6px;}
+.report th{text-align:left;font-family:var(--fm);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);font-weight:400;padding:8px 12px;border-bottom:1px solid #26263c;}
+.report td{padding:8px 12px;border-bottom:1px solid #1a1a2a;color:var(--gray);}
+.report td b{color:#fff;font-weight:600;}
+.report .assess{font-size:13px;line-height:1.75;color:var(--gray);background:var(--accent-dim);border-left:2px solid var(--accent);padding:14px 16px;margin-top:8px;}
+.report .assess b{color:#fff;}
+.badge{font-family:var(--fm);font-size:11px;padding:2px 7px;border-radius:3px;white-space:nowrap;}
+.b-ok{color:var(--green);} .b-warn{color:var(--yellow);} .b-dim{color:var(--dim);}
+.mono{font-family:var(--fm);font-size:12px;}
+
+.ctl{width:100%;max-width:1080px;display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap;}
+.ctl button{font-family:var(--fm);font-size:12px;letter-spacing:.04em;color:var(--gray);background:var(--chrome);border:1px solid var(--line);padding:10px 16px;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:7px;}
+.ctl button:hover{border-color:var(--accent);color:var(--accent);}
+.ctl button.primary{background:var(--accent);color:#0a0a0b;border-color:transparent;font-weight:700;}
+.ctl .sp{margin-left:auto;display:flex;gap:6px;align-items:center;}
+.ctl .sp span{font-family:var(--fm);font-size:11px;color:var(--dim);}
+.ctl .speed{display:inline-flex;border:1px solid var(--line);}
+.ctl .speed button{border:none;border-right:1px solid var(--line);padding:8px 12px;}
+.ctl .speed button:last-child{border-right:none;}
+.ctl .speed button.on{background:var(--accent);color:#0a0a0b;font-weight:700;}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <a class="back" href="../index.html">‹ <span>返回简历</span></a>
+  <div class="title-wrap">
+    <h1>WhiteBox NE · 白盒网元</h1>
+    <p>FRRouting 源码级改造 — 演示回放</p>
+  </div>
+</div>
+
+<div class="intro">
+  <span class="badge">DEMO</span>
+  <p>基于 <b>FRRouting 协议栈 + C 源码级改造</b>的生产级白盒网元：原生支持<span class="lime">华为风格 CLI</span>（system-view / display / save）、SRv6 与 BGP Flowspec，配套 SNMP AgentX、OpenConfig 与 Prometheus 监控栈。下方为真实工作流回放：<b>Docker 一键部署 → 华为风格命令操作 → 全量功能测试报告</b>。借助 AI Coding 完成 C 级改造。</p>
+</div>
+
+<div class="win">
+  <div class="bar">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <span class="name">root@whitebox-ne:~ — docker · vtysh</span>
+    <span class="chap">
+      <span data-c="1" class="on">① Docker 部署</span>
+      <span data-c="2">② 华为风格 CLI</span>
+      <span data-c="3">③ 测试报告</span>
+    </span>
+  </div>
+  <div id="screen"></div>
+</div>
+
+<div class="ctl">
+  <button class="primary" id="replay">↻ 重新播放</button>
+  <button id="pause">⏸ 暂停</button>
+  <button id="skip">⏭ 跳到结尾</button>
+  <div class="sp">
+    <span>速度</span>
+    <span class="speed" id="speed">
+      <button data-s="1" class="on">1×</button>
+      <button data-s="2">2×</button>
+      <button data-s="4">4×</button>
+    </span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var screen=document.getElementById('screen');
+  var speed=1, paused=false, runId=0, skip=false;
+
+  function setChap(n){document.querySelectorAll('.chap span').forEach(function(s){s.classList.toggle('on',+s.dataset.c===n);});}
+  function bottom(){screen.scrollTop=screen.scrollHeight;}
+  function sleep(ms){
+    return new Promise(function(res){
+      var left=ms/speed, my=runId;
+      (function tick(){
+        if(my!==runId||skip) return res();
+        if(!paused) left-=16;
+        if(left<=0) return res();
+        requestAnimationFrame(tick);
+      })();
+    });
+  }
+  function addLine(html,cls){
+    var d=document.createElement('div');
+    d.className='ln'+(cls?' '+cls:''); d.innerHTML=html||'';
+    screen.appendChild(d); bottom(); return d;
+  }
+  async function typeLine(prefix, text, cls, per){
+    var d=addLine(prefix||'', cls);
+    var span=document.createElement('span'); d.appendChild(span);
+    var cur=document.createElement('span'); cur.className='cursor'; d.appendChild(cur);
+    for(var i=0;i<text.length;i++){
+      if(skip){span.textContent=text;break;}
+      span.textContent+=text[i]; bottom();
+      await sleep(per||38);
+    }
+    cur.remove();
+    return d;
+  }
+  function clear(){screen.innerHTML='';}
+
+  var OSPF_OUT =
+'<span class="dim">— display ip ospf interface eth0 —</span>\n'+
+'eth0 is up, Internet Address <span class="ip">192.168.10.1/24</span>, Area 0.0.0.0\n'+
+'Router ID <span class="ip">192.168.10.1</span>, Network Type BROADCAST, Cost: 10\n'+
+'State <span class="gn">Waiting</span>, Priority 1, Hello 10s, Dead 40s\n'+
+'Neighbor Count is 1, Adjacent neighbor count is 1';
+
+  var BGP_OUT =
+'<span class="dim">— display bgp peer —</span>\n'+
+'BGP local router ID : <span class="ip">192.168.10.1</span>\n'+
+'Local AS number : 65001\n\n'+
+'<span class="dim">Peer            V    AS  MsgRcvd  MsgSent  Up/Down    State</span>\n'+
+'<span class="ip">192.168.10.2</span>    4 65002     1204     1198  02d07h11m  <span class="gn">Established</span>\n'+
+'<span class="ip">2001:db8:1::2</span>   4 65002      877      871  02d07h09m  <span class="gn">Established</span>';
+
+  var SRV6_OUT =
+'<span class="dim">— display ipv6 segment-routing srv6 locator —</span>\n'+
+'Locator Name: <span class="wt">MAIN</span>\n'+
+'  Prefix: <span class="ip">2001:db8:1::/64</span>   Status: <span class="gn">Up</span>\n'+
+'  Behavior: uN (PSP/USD)   Allocated SIDs: 4';
+
+  var SNMP_OUT =
+'<span class="dim">$ snmpwalk -v2c -c public localhost .1.3.6.1.2.1.15</span>\n'+
+'BGP4-MIB::bgpVersion.0 = STRING: "4"\n'+
+'BGP4-MIB::bgpLocalAs.0 = INTEGER: 65001\n'+
+'BGP4-MIB::bgpPeerState.<span class="ip">192.168.10.2</span> = INTEGER: <span class="gn">established(6)</span>\n'+
+'SNMPv2-SMI::enterprises.9999.1.1.0 = Timeticks: (874233) 2:25:42.33   <span class="dim"># CustomUptime — 自研 AgentX 子代理</span>';
+
+  function reportCard(){
+    return '<div class="report">'+
+      '<h2><span class="tag">QA</span> 全量功能测试报告</h2>'+
+      '<div class="meta">WhiteBox NE v2.0 · FRRouting 8.1 · 镜像 180MB（多阶段构建 −25%）</div>'+
+
+      '<h3>控制面 Control Plane</h3>'+
+      '<table><thead><tr><th>测试项</th><th>验证命令</th><th>结果</th></tr></thead><tbody>'+
+      '<tr><td>OSPF 动态路由</td><td class="mono">display ip ospf interface</td><td><span class="b-ok">✅ PASS</span></td></tr>'+
+      '<tr><td>BGP 邻居 &amp; SRv6 Locator</td><td class="mono">display bgp peer / srv6 locator</td><td><span class="b-ok">✅ PASS</span></td></tr>'+
+      '<tr><td>BGP Flowspec 规则解析</td><td class="mono">display bgp ipv4 flowspec summary</td><td><span class="b-ok">✅ PASS</span></td></tr>'+
+      '</tbody></table>'+
+
+      '<h3>管理面 Management Plane</h3>'+
+      '<table><thead><tr><th>测试项</th><th>说明</th><th>结果</th></tr></thead><tbody>'+
+      '<tr><td>华为风格 CLI（VRP Style）</td><td>system-view / display / save 原生支持（C 源码级）</td><td><span class="b-ok">✅ PASS</span></td></tr>'+
+      '<tr><td>SNMP AgentX + 自定义 MIB</td><td>标准 BGP4-MIB + enterprises.9999 自研子代理</td><td><span class="b-ok">✅ PASS</span></td></tr>'+
+      '<tr><td>Netconf/YANG · OpenConfig</td><td>Sysrepo + Netopeer2 标准化配置接口</td><td><span class="b-ok">✅ PASS</span></td></tr>'+
+      '<tr><td>Prometheus 监控栈</td><td>Exporter + Grafana 仪表板 + Loki 日志</td><td><span class="b-ok">✅ PASS</span></td></tr>'+
+      '</tbody></table>'+
+
+      '<h3>转发面 Forwarding Plane</h3>'+
+      '<table><tbody>'+
+      '<tr><td>内核路由表同步</td><td class="mono">192.168.10.0/24 dev eth0 proto ospf metric 20</td><td><span class="b-ok">✅ PASS</span></td></tr>'+
+      '</tbody></table>'+
+
+      '<div class="assess"><b>结论：</b>基于 FRRouting 8.1 的 C 源码级改造达成 <b>华为风格操作体验 + 完整控制面协议（OSPF/BGP/SRv6/Flowspec）+ 标准管理接口（SNMP/Netconf/OpenConfig）</b>，具备部署于 x86 / 白盒交换机硬件的条件。</div>'+
+      '</div>';
+  }
+
+  var P0='<span class="dim">root@whitebox:~/whitebox-ne# </span>';
+  var PV='<span class="dim">whitebox-ne-router# </span>';
+  var PH='<span class="hw">[~WhiteBox-NE] </span>';
+  var SEQ=[
+    {chap:1},
+    {type:'./build-optimized.sh', pre:P0, per:45},
+    {line:'<span class="dim">[1/3] builder      \u2192 编译 FRR 8.1 + 华为CLI补丁 + SRv6/Flowspec 扩展</span>'}, {wait:600},
+    {line:'<span class="dim">[2/3] runtime      \u2192 最小化运行层（非 privileged · 最小权限）</span>'}, {wait:400},
+    {line:'<span class="dim">[3/3] export       \u2192 whitebox-ne:v2.0</span>'}, {wait:300},
+    {line:'<span class="ok">✓ 多阶段构建完成 · 镜像 180MB（v1.0: 242MB · −25%）</span>'}, {wait:600},
+    {type:'docker-compose -f docker-compose.optimized.yml up -d', pre:P0, per:32},
+    {line:'<span class="ok">✓</span> whitebox-ne-router   <span class="dim">Started</span>'}, {wait:220},
+    {line:'<span class="ok">✓</span> prometheus           <span class="dim">Started · :9091</span>'}, {wait:200},
+    {line:'<span class="ok">✓</span> grafana              <span class="dim">Started · :3000</span>'}, {wait:200},
+    {line:'<span class="ok">✓</span> loki                 <span class="dim">Started · 结构化 JSON 日志</span>'}, {wait:600},
+
+    {chap:2},
+    {type:'docker exec -it whitebox-ne-router vtysh', pre:P0, per:38}, {wait:400},
+    {line:'<span class="dim">Hello, this is FRRouting 8.1 — WhiteBox NE (Huawei-style CLI enabled)</span>'}, {wait:500},
+    {type:'system-view', pre:PV, cls:'cmd', per:60}, {wait:250},
+    {line:'<span class="dim">Enter system view, return user view with return command.</span>'}, {wait:400},
+    {type:'display ip ospf interface eth0', pre:PH, cls:'cmd', per:42}, {wait:300},
+    {line:OSPF_OUT}, {wait:700},
+    {type:'display bgp peer', pre:PH, cls:'cmd', per:48}, {wait:300},
+    {line:BGP_OUT}, {wait:700},
+    {type:'display ipv6 segment-routing srv6 locator', pre:PH, cls:'cmd', per:36}, {wait:300},
+    {line:SRV6_OUT}, {wait:600},
+    {type:'save', pre:PH, cls:'cmd', per:80}, {wait:250},
+    {line:'<span class="ok">✓ Configuration saved to /etc/frr/frr.conf</span>'}, {wait:600},
+    {line:''}, {line:SNMP_OUT}, {wait:800},
+
+    {chap:3},
+    {line:''}, {line:'<span class="ok">✓ 全量功能测试完成，生成报告 ...</span>'}, {wait:400},
+    {report:1}, {wait:300},
+    {line:''}, {type:'', pre:PH, per:60}
+  ];
+
+  function renderStepInstant(s){
+    if('chap' in s){ setChap(s.chap); return; }
+    if('wait' in s) return;
+    if('type' in s){ addLine((s.pre||'')+'<span'+(s.cls?' class="'+s.cls+'"':'')+'>'+s.type+'</span>', ''); return; }
+    if('report' in s){ addLine(reportCard()); return; }
+    if('line' in s){ addLine(s.line); return; }
+  }
+
+  async function play(){
+    var my=++runId; skip=false; paused=false;
+    document.getElementById('pause').textContent='⏸ 暂停';
+    clear();
+    for(var i=0;i<SEQ.length;i++){
+      var s=SEQ[i];
+      if(my!==runId) return;
+      if(skip){ for(var j=i;j<SEQ.length;j++) renderStepInstant(SEQ[j]); bottom(); return; }
+      if('chap' in s){ setChap(s.chap); continue; }
+      if('wait' in s){ await sleep(s.wait); continue; }
+      if('type' in s){ await typeLine(s.pre||'', s.type, s.cls, s.per); continue; }
+      if('report' in s){
+        var rep=addLine(reportCard());
+        rep.style.opacity=0; rep.style.transform='translateY(14px)';
+        rep.style.transition='opacity .6s, transform .6s'; bottom();
+        await sleep(40); rep.style.opacity=1; rep.style.transform='none'; bottom();
+        continue;
+      }
+      if('line' in s){ addLine(s.line); continue; }
+    }
+  }
+
+  document.getElementById('replay').onclick=function(){play();};
+  document.getElementById('pause').onclick=function(){
+    paused=!paused; this.textContent=paused?'▶ 继续':'⏸ 暂停';
+  };
+  document.getElementById('skip').onclick=function(){
+    runId++; clear(); SEQ.forEach(renderStepInstant); bottom();
+    paused=false; document.getElementById('pause').textContent='⏸ 暂停';
+  };
+  document.getElementById('speed').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b)return;
+    speed=+b.dataset.s;
+    this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});
+  });
+
+  play();
+})();
+</script>
+</body>
+</html>
