@@ -113,3 +113,23 @@
     sections.forEach(function (s) { navIO.observe(s); });
   }
 })();
+
+/* ---------- theme toggle ---------- */
+(function () {
+  var root = document.documentElement;
+  var toggles = document.querySelectorAll('#themeToggle button');
+  function setTheme(theme) {
+    if (theme !== 'dark' && theme !== 'light') theme = 'dark';
+    root.setAttribute('data-theme', theme);
+    toggles.forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-theme') === theme);
+    });
+    try { localStorage.setItem('lj_theme', theme); } catch (e) {}
+  }
+  toggles.forEach(function (b) {
+    b.addEventListener('click', function () { setTheme(b.getAttribute('data-theme')); });
+  });
+  var saved = 'dark';
+  try { saved = localStorage.getItem('lj_theme') || 'dark'; } catch (e) {}
+  setTheme(saved);
+})();
