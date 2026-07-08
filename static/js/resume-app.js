@@ -133,3 +133,39 @@
   try { saved = localStorage.getItem('lj_theme') || 'dark'; } catch (e) {}
   setTheme(saved);
 })();
+
+/* ---------- AI capability detail modal ---------- */
+(function () {
+  var modal = document.getElementById('capModal');
+  if (!modal) return;
+  var title = document.getElementById('capModalTitle');
+  var body = document.getElementById('capModalBody');
+
+  function open(cap) {
+    var isEn = document.documentElement.lang === 'en';
+    var h3 = cap.querySelector('h3');
+    title.textContent = h3 ? (isEn ? h3.getAttribute('data-en') : h3.textContent) : '';
+    body.innerHTML = isEn ? (cap.getAttribute('data-detail-en') || '') : (cap.getAttribute('data-detail-zh') || '');
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function close() {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.cap').forEach(function (cap) {
+    cap.addEventListener('click', function () { open(cap); });
+    cap.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(cap); }
+    });
+  });
+  modal.querySelectorAll('[data-cap-close]').forEach(function (el) {
+    el.addEventListener('click', close);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('open')) close();
+  });
+})();
