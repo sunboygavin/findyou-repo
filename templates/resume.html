@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刘俊 | AI Product Expert & Full-Stack Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #050810;
+            --bg-secondary: #0a0f1c;
+            --bg-card: rgba(10, 20, 40, 0.65);
+            --accent-cyan: #00d4ff;
+            --accent-blue: #0077ff;
+            --accent-purple: #7c3aed;
+            --accent-green: #00e676;
+            --accent-orange: #ff9100;
+            --text-primary: #e8ecf1;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-glow: rgba(0, 212, 255, 0.12);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans SC', 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.7;
+        }
+
+        ::selection { background: rgba(0, 212, 255, 0.3); color: #fff; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-primary); }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--accent-cyan), var(--accent-blue)); border-radius: 3px; }
+
+        /* ===== Background Effects ===== */
+        #particles-canvas {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+        .grid-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+            background-image: linear-gradient(rgba(0,212,255,0.025) 1px, transparent 1px),
+                              linear-gradient(90deg, rgba(0,212,255,0.025) 1px, transparent 1px);
+            background-size: 60px 60px;
+        }
+        .glow-orb {
+            position: fixed; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0;
+        }
+        .glow-orb-1 { width: 500px; height: 500px; background: rgba(0,119,255,0.06); top: -150px; right: -150px; }
+        .glow-orb-2 { width: 400px; height: 400px; background: rgba(0,212,255,0.05); bottom: 10%; left: -150px; }
+        .glow-orb-3 { width: 450px; height: 450px; background: rgba(124,58,237,0.04); top: 45%; right: -100px; }
+
+        /* ===== Language Switcher ===== */
+        .lang-switch {
+            position: fixed; top: 1.2rem; right: 1.5rem;
+            z-index: 1001; display: flex; gap: 0;
+            background: rgba(10,20,40,0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glow);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .lang-switch button {
+            background: transparent; border: none; color: var(--text-muted);
+            padding: 0.4rem 0.8rem; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace;
+            cursor: pointer; transition: all 0.3s; font-weight: 500;
+        }
+        .lang-switch button:hover { color: var(--accent-cyan); }
+        .lang-switch button.active {
+            background: rgba(0,212,255,0.15); color: var(--accent-cyan);
+        }
+
+        /* ===== Navigation ===== */
+        .nav {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+            padding: 1rem 2.5rem;
+            display: flex; justify-content: space-between; align-items: center;
+            backdrop-filter: blur(20px);
+            background: rgba(5,8,16,0.7);
+            border-bottom: 1px solid var(--border-glow);
+            transition: all 0.3s;
+        }
+        .nav.scrolled { padding: 0.6rem 2.5rem; background: rgba(5,8,16,0.92); }
+        .nav-logo {
+            font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .nav-links { display: flex; gap: 1.8rem; list-style: none; margin-right: 5rem; }
+        .nav-links a {
+            color: var(--text-secondary); text-decoration: none; font-size: 0.8rem;
+            font-weight: 500; transition: color 0.3s; position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue));
+            transition: width 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-cyan); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            position: relative; z-index: 1; padding: 6rem 2rem 4rem;
+        }
+        .hero-content { text-align: center; max-width: 900px; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.5rem 1.2rem; border-radius: 50px;
+            background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.15);
+            font-size: 0.78rem; color: var(--accent-cyan); margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease;
+        }
+        .hero-badge .pulse {
+            width: 8px; height: 8px; background: var(--accent-green);
+            border-radius: 50%; animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.3)} }
+        .hero-name {
+            font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 900;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #fff 20%, var(--accent-cyan) 80%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+        .hero-title {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-secondary); margin-bottom: 1.2rem; font-weight: 300;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        .hero-title span { color: var(--accent-cyan); font-weight: 500; }
+        .hero-desc {
+            font-size: 0.95rem; color: var(--text-muted); max-width: 650px;
+            margin: 0 auto 2.5rem; line-height: 1.9;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        .hero-stats {
+            display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat .num {
+            font-family: 'JetBrains Mono', monospace; font-size: 2.2rem; font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .hero-stat .label {
+            font-size: 0.72rem; color: var(--text-muted);
+            text-transform: uppercase; letter-spacing: 1px; margin-top: 0.3rem;
+        }
+        .hero-scroll {
+            position: absolute; bottom: 2rem; left: 50%;
+            transform: translateX(-50%);
+            animation: fadeInUp 0.8s ease 0.6s both, bounce 2s infinite 1.5s;
+        }
+        .hero-scroll svg { width: 24px; height: 24px; color: var(--text-muted); }
+        @keyframes bounce { 0%,100%{transform:translateX(-50%)translateY(0)} 50%{transform:translateX(-50%)translateY(8px)} }
+        @keyframes fadeInUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+
+        /* ===== Section Styles ===== */
+        .section { position: relative; z-index: 1; padding: 5rem 2rem; }
+        .section-container { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-tag {
+            display: inline-block; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem; color: var(--accent-cyan);
+            text-transform: uppercase; letter-spacing: 3px; margin-bottom: 0.8rem;
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; margin-bottom: 1rem;
+        }
+        .section-title .gradient {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .section-desc { color: var(--text-muted); max-width: 650px; margin: 0 auto; font-size: 0.92rem; line-height: 1.8; }
+
+        /* ===== Cards ===== */
+        .card {
+            background: var(--bg-card); backdrop-filter: blur(20px);
+            border: 1px solid var(--border-glow); border-radius: 16px;
+            padding: 1.8rem; position: relative; overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            opacity: 0; transition: opacity 0.4s;
+        }
+        .card:hover { transform: translateY(-4px); border-color: rgba(0,212,255,0.25); box-shadow: 0 20px 50px rgba(0,212,255,0.06); }
+        .card:hover::before { opacity: 1; }
+
+        /* ===== About Section ===== */
+        .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; }
+        .about-card h3 {
+            font-size: 1rem; margin-bottom: 1.2rem;
+            display: flex; align-items: center; gap: 0.6rem;
+        }
+        .about-card h3 .icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: rgba(0,212,255,0.08); display: flex;
+            align-items: center; justify-content: center; font-size: 1rem;
+        }
+        .info-list { list-style: none; }
+        .info-list li {
+            display: flex; justify-content: space-between;
+            padding: 0.65rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 0.85rem;
+        }
+        .info-list li:last-child { border-bottom: none; }
+        .info-list .key { color: var(--text-muted); }
+        .info-list .value { color: var(--text-primary); font-weight: 500; }
+        .about-text { color: var(--text-secondary); font-size: 0.88rem; line-height: 1.9; }
+        .about-text p { margin-bottom: 1rem; }
+        .cert-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+        .cert-badge {
+            padding: 0.3rem 0.7rem; border-radius: 6px;
+            background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.12);
+            font-size: 0.72rem; color: var(--accent-cyan);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* ===== AI Capabilities ===== */
+        .ai-section { background: linear-gradient(180deg, transparent, rgba(0,119,255,0.02), transparent); }
+        .ai-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+        .ai-card-icon {
+            width: 46px; height: 46px; border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; margin-bottom: 1rem;
+        }
+        .ai-card-icon.blue { background: rgba(0,119,255,0.1); }
+        .ai-card-icon.cyan { background: rgba(0,212,255,0.1); }
+        .ai-card-icon.purple { background: rgba(124,58,237,0.1); }
+        .ai-card-icon.green { background: rgba(0,230,118,0.1); }
+        .ai-card-icon.orange { background: rgba(255,145,0,0.1); }
+        .ai-card h4 { font-size: 0.95rem; margin-bottom: 0.7rem; }
+        .ai-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.7; }
+        .ai-card .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.8rem; }
+        .ai-card .tag {
+            padding: 0.15rem 0.45rem; border-radius: 4px;
+            background: rgba(255,255,255,0.03); font-size: 0.65rem;
+            color: var(--text-muted); font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* AI Skill Bars */
+        .ai-skills { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+        .skill-bar { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 12px; padding: 1.2rem 1.4rem; }
+        .skill-bar-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.7rem; }
+        .skill-bar-header span { font-size: 0.82rem; font-weight: 500; }
+        .skill-bar-header .pct { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--accent-cyan); }
+        .skill-track { height: 5px; background: rgba(255,255,255,0.04); border-radius: 3px; overflow: hidden; }
+        .skill-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--accent-blue), var(--accent-cyan)); transition: width 1.5s ease; width: 0; }
+
+        /* ===== AI Coding Showcase ===== */
+        .showcase-section { background: linear-gradient(180deg, rgba(0,212,255,0.02), transparent, rgba(124,58,237,0.02)); }
+        .showcase-badge {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.4rem 1rem; border-radius: 50px;
+            background: rgba(0,230,118,0.08); border: 1px solid rgba(0,230,118,0.15);
+            font-size: 0.72rem; color: var(--accent-green); margin-bottom: 1.5rem;
+        }
+        .showcase-badge .dot {
+            width: 6px; height: 6px; border-radius: 50%; background: var(--accent-green);
+            animation: pulse 2s infinite;
+        }
+        .showcase-hero {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; margin-bottom: 3rem;
+        }
+        .showcase-hero-content h3 {
+            font-size: 1.6rem; margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        .showcase-hero-content p {
+            color: var(--text-secondary); font-size: 0.88rem; line-height: 1.9; margin-bottom: 1.2rem;
+        }
+        .showcase-hero-content .meta {
+            display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem;
+        }
+        .showcase-hero-content .meta span {
+            padding: 0.25rem 0.6rem; border-radius: 4px;
+            background: rgba(0,212,255,0.06); border: 1px solid rgba(0,212,255,0.1);
+            font-size: 0.7rem; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace;
+        }
+        .showcase-hero-stats {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+        }
+        .showcase-stat {
+            background: var(--bg-card); border: 1px solid var(--border-glow);
+            border-radius: 12px; padding: 1.2rem; text-align: center;
+        }
+        .showcase-stat .num {
+            font-family: 'JetBrains Mono', monospace; font-size: 1.6rem; font-weight: 700;
+            color: var(--accent-cyan); margin-bottom: 0.3rem;
+        }
+        .showcase-stat .label { font-size: 0.72rem; color: var(--text-muted); }
+        .showcase-features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
+        .showcase-feat {
+            background: var(--bg-card); border: 1px solid var(--border-glow);
+            border-radius: 12px; padding: 1.2rem; transition: all 0.3s;
+        }
+        .showcase-feat:hover { border-color: rgba(0,212,255,0.2); }
+        .showcase-feat .feat-icon { font-size: 1.5rem; margin-bottom: 0.6rem; }
+        .showcase-feat h5 { font-size: 0.85rem; margin-bottom: 0.4rem; }
+        .showcase-feat p { font-size: 0.72rem; color: var(--text-muted); line-height: 1.6; }
+        .code-preview {
+            background: #0d1117; border: 1px solid rgba(0,212,255,0.1);
+            border-radius: 12px; overflow: hidden;
+        }
+        .code-preview-header {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.6rem 1rem; background: rgba(255,255,255,0.02);
+            border-bottom: 1px solid rgba(0,212,255,0.08);
+        }
+        .code-preview-header .dot { width: 10px; height: 10px; border-radius: 50%; }
+        .code-preview-header .dot.r { background: #ff5f56; }
+        .code-preview-header .dot.y { background: #ffbd2e; }
+        .code-preview-header .dot.g { background: #27ca40; }
+        .code-preview-header span { font-size: 0.7rem; color: var(--text-muted); margin-left: 0.5rem; font-family: 'JetBrains Mono', monospace; }
+        .code-preview pre {
+            padding: 1rem; font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem; line-height: 1.7; overflow-x: auto;
+            color: var(--text-secondary);
+        }
+        .code-preview .kw { color: #ff7b72; }
+        .code-preview .fn { color: #d2a8ff; }
+        .code-preview .str { color: #a5d6ff; }
+        .code-preview .cm { color: #8b949e; }
+        .code-preview .num { color: #79c0ff; }
+
+        /* ===== Timeline ===== */
+        .timeline { position: relative; padding-left: 2rem; }
+        .timeline::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+            background: linear-gradient(180deg, var(--accent-cyan), var(--accent-blue), var(--accent-purple));
+        }
+        .timeline-item { position: relative; padding-bottom: 2.5rem; padding-left: 2rem; }
+        .timeline-item:last-child { padding-bottom: 0; }
+        .timeline-dot {
+            position: absolute; left: -2rem; top: 0.3rem;
+            width: 14px; height: 14px; border-radius: 50%;
+            background: var(--bg-primary); border: 3px solid var(--accent-cyan);
+            transform: translateX(-6px);
+        }
+        .timeline-dot.current { background: var(--accent-green); border-color: var(--accent-green); box-shadow: 0 0 15px rgba(0,230,118,0.4); }
+        .timeline-card { background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-glow); border-radius: 14px; padding: 1.6rem; transition: all 0.3s; }
+        .timeline-card:hover { border-color: rgba(0,212,255,0.2); }
+        .timeline-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.4rem; }
+        .timeline-role { font-size: 1.05rem; font-weight: 700; }
+        .timeline-time { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--accent-cyan); background: rgba(0,212,255,0.08); padding: 0.25rem 0.7rem; border-radius: 20px; white-space: nowrap; }
+        .timeline-company { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 0.7rem; }
+        .timeline-desc { font-size: 0.82rem; color: var(--text-muted); line-height: 1.8; }
+        .timeline-desc ul { list-style: none; padding: 0; }
+        .timeline-desc li { position: relative; padding-left: 1.1rem; margin-bottom: 0.35rem; }
+        .timeline-desc li::before { content: '›'; position: absolute; left: 0; color: var(--accent-cyan); font-weight: 700; }
+
+        /* ===== Projects Grid ===== */
+        .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+        .project-card { background: var(--bg-card); backdrop-filter: blur(20px); border: 1px solid var(--border-glow); border-radius: 14px; padding: 1.6rem; position: relative; overflow: hidden; transition: all 0.4s; }
+        .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent-cyan), var(--accent-blue)); transform: scaleX(0); transform-origin: left; transition: transform 0.4s; }
+        .project-card:hover { transform: translateY(-3px); border-color: rgba(0,212,255,0.18); }
+        .project-card:hover::before { transform: scaleX(1); }
+        .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.6rem; }
+        .project-title { font-size: 0.95rem; font-weight: 700; }
+        .project-time { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--text-muted); white-space: nowrap; }
+        .project-company { font-size: 0.78rem; color: var(--accent-cyan); margin-bottom: 0.7rem; }
+        .project-desc { font-size: 0.78rem; color: var(--text-muted); line-height: 1.7; margin-bottom: 0.8rem; }
+        .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+        .project-tag { padding: 0.18rem 0.5rem; border-radius: 4px; background: rgba(0,212,255,0.05); border: 1px solid rgba(0,212,255,0.08); font-size: 0.65rem; color: var(--text-secondary); font-family: 'JetBrains Mono', monospace; }
+
+        /* ===== Skills Matrix ===== */
+        .skills-section { background: linear-gradient(180deg, transparent, rgba(0,212,255,0.015), transparent); }
+        .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+        .skill-category { background: var(--bg-card); border: 1px solid var(--border-glow); border-radius: 14px; padding: 1.4rem; }
+        .skill-category h4 { font-size: 0.82rem; margin-bottom: 0.9rem; display: flex; align-items: center; gap: 0.5rem; color: var(--accent-cyan); }
+        .skill-category h4 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-cyan); }
+        .skill-items { display: flex; flex-direction: column; gap: 0.45rem; }
+        .skill-item { display: flex; align-items: center; gap: 0.5rem; font-size: 0.78rem; color: var(--text-secondary); }
+        .skill-item .level { margin-left: auto; display: flex; gap: 3px; }
+        .skill-item .level-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,0.08); }
+        .skill-item .level-dot.active { background: var(--accent-cyan); box-shadow: 0 0 4px rgba(0,212,255,0.4); }
+
+        /* ===== Contact ===== */
+        .contact-section { text-align: center; padding-bottom: 3rem; }
+        .contact-grid { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; margin-top: 2rem; }
+        .contact-item {
+            display: flex; align-items: center; gap: 0.7rem;
+            padding: 0.7rem 1.4rem; background: var(--bg-card);
+            border: 1px solid var(--border-glow); border-radius: 12px;
+            text-decoration: none; color: var(--text-secondary); font-size: 0.82rem;
+            transition: all 0.3s;
+        }
+        .contact-item:hover { border-color: rgba(0,212,255,0.25); color: var(--accent-cyan); transform: translateY(-2px); }
+        .contact-item .icon { font-size: 1rem; }
+        .footer { text-align: center; padding: 2rem; border-top: 1px solid var(--border-glow); color: var(--text-muted); font-size: 0.72rem; position: relative; z-index: 1; }
+
+        /* ===== Scroll Reveal ===== */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ===== Mobile ===== */
+        @media (max-width: 900px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .ai-grid { grid-template-columns: 1fr; }
+            .showcase-hero { grid-template-columns: 1fr; }
+            .showcase-features { grid-template-columns: repeat(2, 1fr); }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+            .ai-skills { grid-template-columns: 1fr; }
+            .nav { padding: 0.7rem 1rem; }
+            .nav-links { gap: 1rem; margin-right: 4rem; }
+            .nav-links a { font-size: 0.72rem; }
+            .hero-stats { gap: 1.5rem; }
+            .section { padding: 3rem 1rem; }
+            .lang-switch { top: 0.8rem; right: 0.8rem; }
+        }
+        @media (max-width: 600px) {
+            .skills-grid { grid-template-columns: 1fr; }
+            .showcase-features { grid-template-columns: 1fr; }
+            .contact-grid { flex-direction: column; align-items: center; }
+            .timeline { padding-left: 1rem; }
+            .timeline-item { padding-left: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <canvas id="particles-canvas"></canvas>
+    <div class="grid-bg"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+    <div class="glow-orb glow-orb-3"></div>
+
+    <!-- Language Switcher -->
+    <div class="lang-switch">
+        <button class="active" data-lang="zh" onclick="setLang('zh')">中文</button>
+        <button data-lang="en" onclick="setLang('en')">EN</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="nav" id="nav">
+        <div class="nav-logo">&lt;LIUJUN /&gt;</div>
+        <ul class="nav-links">
+            <li><a href="#about" data-t="nav_about">关于</a></li>
+            <li><a href="#ai" data-t="nav_ai">AI能力</a></li>
+            <li><a href="#showcase" data-t="nav_showcase">AI案例</a></li>
+            <li><a href="#experience" data-t="nav_exp">经历</a></li>
+            <li><a href="#projects" data-t="nav_proj">项目</a></li>
+            <li><a href="#skills" data-t="nav_skills">技能</a></li>
+            <li><a href="#contact" data-t="nav_contact">联系</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="pulse"></span>
+                <span data-t="hero_badge">正在寻找 AI 产品方向机会</span>
+            </div>
+            <h1 class="hero-name">刘 俊</h1>
+            <p class="hero-title">
+                <span data-t="hero_title_1">AI 产品专家</span> × <span data-t="hero_title_2">全栈开发工程师</span>
+            </p>
+            <p class="hero-desc" data-t="hero_desc">
+                15年+ 通信与网络领域深耕，从传统网管到 SDN/NFV 云网融合，再到 AI 智能体应用。<br>
+                具备快速 AI Coding 能力，独立完成企业级 AI 数字员工平台全栈开发。
+            </p>
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="num" data-count="15" data-suffix="+">15+</div>
+                    <div class="label" data-t="stat_years">年行业经验</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num" data-count="6" data-suffix="+">6+</div>
+                    <div class="label" data-t="stat_projects">大型项目交付</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num" data-count="8">8</div>
+                    <div class="label" data-t="stat_ai">AI 数字员工</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="num" data-count="2">2</div>
+                    <div class="label" data-t="stat_cert">国际认证</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag">01 / Profile</div>
+                <h2 class="section-title"><span data-t="about_title">关于</span> <span class="gradient" data-t="about_me">我</span></h2>
+                <p class="section-desc" data-t="about_subtitle">通信行业老兵，AI 时代新探索者，持续学习与创新是我的核心竞争力</p>
+            </div>
+            <div class="about-grid">
+                <div class="card about-card reveal">
+                    <h3><span class="icon">👤</span> <span data-t="basic_info">基本信息</span></h3>
+                    <ul class="info-list">
+                        <li><span class="key" data-t="info_name">姓名</span><span class="value">刘俊</span></li>
+                        <li><span class="key" data-t="info_degree">学历</span><span class="value" data-t="info_degree_val">本科 / 工学学士</span></li>
+                        <li><span class="key" data-t="info_school">院校</span><span class="value">武汉科技大学</span></li>
+                        <li><span class="key" data-t="info_major">专业</span><span class="value" data-t="info_major_val">电子信息工程</span></li>
+                        <li><span class="key" data-t="info_location">所在地</span><span class="value">四川 · 成都</span></li>
+                        <li><span class="key" data-t="info_exp">工作年限</span><span class="value" data-t="info_exp_val">15 年以上</span></li>
+                        <li><span class="key" data-t="info_english">英语能力</span><span class="value">CET-4</span></li>
+                    </ul>
+                    <div class="cert-badges">
+                        <span class="cert-badge">🏆 PMP</span>
+                        <span class="cert-badge">🏆 ACP</span>
+                        <span class="cert-badge">🤖 Google AI 工程师认证</span>
+                        <span class="cert-badge">🇨🇳 工信部 AI 工程师认证</span>
+                    </div>
+                </div>
+                <div class="card about-card reveal">
+                    <h3><span class="icon">💡</span> <span data-t="profile_title">个人简介</span></h3>
+                    <div class="about-text">
+                        <p data-t="profile_p1">
+                            作为一名深耕通信行业超过 15 年的技术产品人，我亲历了从 2G/3G 到 5G 的网络演进，
+                            从传统网管到 SDN/NFV 云网融合的技术变革。如今，我将视野拓展到人工智能领域，
+                            致力于探索 AI 在通信网络运维、智能客服、数据分析等场景的落地应用。
+                        </p>
+                        <p data-t="profile_p2">
+                            我具备扎实的技术功底（Python/Shell/Perl 编程、数据库设计、大数据架构）
+                            与丰富的产品管理经验（需求分析、架构设计、项目交付），能够跨越技术与产品的边界，
+                            将复杂的 AI 技术转化为可落地的商业产品。
+                        </p>
+                        <p data-t="profile_p3">
+                            尤为重要的是，我具备快速 AI Coding 能力，能够独立完成从需求分析到全栈开发的完整流程。
+                            以 Findyou AI 数字员工平台为例，我在短时间内完成了包含 8 大 AI 角色、用户系统、
+                            订阅管理、流式对话等功能的完整 SaaS 平台开发。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Capabilities Section -->
+    <section class="section ai-section" id="ai">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag">02 / AI Expertise</div>
+                <h2 class="section-title"><span data-t="ai_title">AI</span> <span class="gradient" data-t="ai_core">核心能力</span></h2>
+                <p class="section-desc" data-t="ai_subtitle">基于通信行业深厚积累，融合前沿 AI 技术，构建面向产业的智能解决方案</p>
+            </div>
+
+            <div class="ai-grid">
+                <div class="card ai-card reveal">
+                    <div class="ai-card-icon blue">🤖</div>
+                    <h4 data-t="ai_card1_title">AI Agent 架构设计</h4>
+                    <p data-t="ai_card1_desc">
+                        深入理解 LLM 驱动的智能体架构，能够设计多 Agent 协作系统。
+                        熟练运用 ReAct、CoT、ToT 等推理模式，结合 Function Calling 实现工具调用型 Agent。
+                        具备将复杂业务流程拆解为 Agent 工作流的能力。
+                    </p>
+                    <div class="tags">
+                        <span class="tag">ReAct</span><span class="tag">CoT</span><span class="tag">Multi-Agent</span><span class="tag">Function Calling</span>
+                    </div>
+                </div>
+
+                <div class="card ai-card reveal">
+                    <div class="ai-card-icon cyan">💬</div>
+                    <h4 data-t="ai_card2_title">大模型应用开发</h4>
+                    <p data-t="ai_card2_desc">
+                        熟练掌握 Claude、GPT、DeepSeek、通义千问等主流大模型的 API 调用与调优。
+                        擅长 Prompt Engineering，能够设计高效提示模板提升模型输出质量。
+                        具备基于 RAG 架构构建知识库问答系统的能力，熟悉向量数据库应用。
+                    </p>
+                    <div class="tags">
+                        <span class="tag">Prompt Engineering</span><span class="tag">RAG</span><span class="tag">向量检索</span><span class="tag">API 集成</span>
+                    </div>
+                </div>
+
+                <div class="card ai-card reveal">
+                    <div class="ai-card-icon purple">📊</div>
+                    <h4 data-t="ai_card3_title">AIOps 智能运维</h4>
+                    <p data-t="ai_card3_desc">
+                        结合 15 年通信网络运维经验，将 AI 能力注入网络运维场景。
+                        熟悉异常检测、根因分析、预测性维护等 AIOps 核心能力。
+                        能够利用时序数据分析、日志挖掘等技术实现网络故障的智能预警与自动化处理。
+                    </p>
+                    <div class="tags">
+                        <span class="tag">异常检测</span><span class="tag">根因分析</span><span class="tag">预测维护</span><span class="tag">时序分析</span>
+                    </div>
+                </div>
+
+                <div class="card ai-card reveal">
+                    <div class="ai-card-icon green">🔧</div>
+                    <h4 data-t="ai_card4_title">模型微调与部署</h4>
+                    <p data-t="ai_card4_desc">
+                        了解大模型微调技术（LoRA、QLoRA、全量微调），能够针对垂直领域数据进行模型优化。
+                        熟悉模型量化与蒸馏技术，具备在有限算力环境下部署大模型的能力。
+                        了解 Ollama、vLLM、TGI 等推理框架的使用。
+                    </p>
+                    <div class="tags">
+                        <span class="tag">LoRA</span><span class="tag">QLoRA</span><span class="tag">模型量化</span><span class="tag">vLLM</span>
+                    </div>
+                </div>
+
+                <div class="card ai-card reveal">
+                    <div class="ai-card-icon orange">🎯</div>
+                    <h4 data-t="ai_card5_title">AI 产品规划</h4>
+                    <p data-t="ai_card5_desc">
+                        具备从 0 到 1 构建 AI 产品的完整能力，包括市场调研、需求分析、
+                        MVP 设计、产品迭代。擅长将 AI 技术与业务场景深度结合，
+                        设计具有商业价值的 AI 解决方案。熟悉 AI 产品的商业模式与定价策略。
+                    </p>
+                    <div class="tags">
+                        <span class="tag">需求分析</span><span class="tag">MVP设计</span><span class="tag">产品迭代</span><span class="tag">商业分析</span>
+                    </div>
+                </div>
+
+                <div class="card ai-card reveal">
+                    <div class="ai-card-icon blue">🌐</div>
+                    <h4 data-t="ai_card6_title">AI × 通信融合</h4>
+                    <p data-t="ai_card6_desc">
+                        独特优势在于通信行业知识与 AI 技术的跨界融合。深入理解 SDN/NFV、
+                        5G 网络架构、云网融合等技术体系，能够将 AI 能力精准植入网络规划、
+                        资源调度、业务编排等核心环节，推动通信网络的智能化演进。
+                    </p>
+                    <div class="tags">
+                        <span class="tag">SDN/AI</span><span class="tag">5G智能</span><span class="tag">云网融合</span><span class="tag">网络自动化</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-skills">
+                <div class="skill-bar reveal">
+                    <div class="skill-bar-header"><span data-t="skill_llm">LLM 应用开发</span><span class="pct">90%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="90%"></div></div>
+                </div>
+                <div class="skill-bar reveal">
+                    <div class="skill-bar-header"><span data-t="skill_prompt">Prompt Engineering</span><span class="pct">92%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="92%"></div></div>
+                </div>
+                <div class="skill-bar reveal">
+                    <div class="skill-bar-header"><span data-t="skill_rag">RAG 知识库构建</span><span class="pct">85%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="85%"></div></div>
+                </div>
+                <div class="skill-bar reveal">
+                    <div class="skill-bar-header"><span data-t="skill_agent">AI Agent 设计</span><span class="pct">80%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="80%"></div></div>
+                </div>
+                <div class="skill-bar reveal">
+                    <div class="skill-bar-header"><span data-t="skill_finetune">模型微调 (LoRA/QLoRA)</span><span class="pct">75%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="75%"></div></div>
+                </div>
+                <div class="skill-bar reveal">
+                    <div class="skill-bar-header"><span data-t="skill_aiproduct">AI 产品规划与管理</span><span class="pct">88%</span></div>
+                    <div class="skill-track"><div class="skill-fill" data-width="88%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Coding Showcase Section -->
+    <section class="section showcase-section" id="showcase">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag">03 / AI Coding Showcase</div>
+                <h2 class="section-title"><span data-t="showcase_title">AI Coding</span> <span class="gradient" data-t="showcase_case">实战案例</span></h2>
+                <p class="section-desc" data-t="showcase_subtitle">以 Findyou 企业级 AI 数字员工平台为例，展示从 0 到 1 的全栈 AI 开发能力</p>
+            </div>
+
+            <div class="showcase-hero reveal">
+                <div class="showcase-hero-content">
+                    <div class="showcase-badge"><span class="dot"></span> <span data-t="showcase_live">线上运行中 · github.com/sunboygavin/ned-code</span></div>
+                    <h3 data-t="showcase_project">Findyou — 企业级 AI 数字员工平台</h3>
+                    <p data-t="showcase_desc">
+                        8大岗位 AI 数字员工，云上 SaaS + 内网私有化双轨部署，成本仅为真人十分之一。每位 AI 员工拥有独立人格与专业能力，基于 DeepSeek 大模型实现真实对话交互。独立完成从需求分析、架构设计、前后端开发到部署运维的全流程，充分证明 FDE（Full-Stack Developer Engineer）能力。
+                    </p>
+                    <div class="meta">
+                        <span>Python 3.12</span><span>Flask</span><span>SQLite</span><span>JWT</span><span>DeepSeek API</span><span>流式输出</span><span>响应式</span>
+                    </div>
+                    <div class="showcase-hero-stats">
+                        <div class="showcase-stat">
+                            <div class="num">8</div>
+                            <div class="label" data-t="showcase_stat1">AI 数字员工</div>
+                        </div>
+                        <div class="showcase-stat">
+                            <div class="num">3K+</div>
+                            <div class="label" data-t="showcase_stat2">行代码</div>
+                        </div>
+                        <div class="showcase-stat">
+                            <div class="num">100%</div>
+                            <div class="label" data-t="showcase_stat3">独立开发</div>
+                        </div>
+                        <div class="showcase-stat">
+                            <div class="num">2周</div>
+                            <div class="label" data-t="showcase_stat4">快速交付</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="code-preview">
+                    <div class="code-preview-header">
+                        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                        <span>app.py — AI Employee System Prompts</span>
+                    </div>
+                    <pre><span class="cm"># 8大AI数字员工，每位拥有独立人格与专业能力</span>
+<span class="kw">EMPLOYEE_PROMPTS</span> = {
+    <span class="str">'ada'</span>: <span class="str">"""你是财务会计 Ada...
+性格：严谨细致、合规优先
+专业能力：财务报表分析、税务申报、
+成本核算、发票审核、预算管理"""</span>,
+
+    <span class="str">'max'</span>: <span class="str">"""你是数据分析师 Max...
+专业能力：数据挖掘、统计分析、
+可视化方案、趋势预测、用户画像"""</span>,
+
+    <span class="str">'shield'</span>: <span class="str">"""你是安全顾问 Shield...
+专业能力：网络安全、漏洞扫描、
+风险评估、应急响应"""</span>,
+
+    <span class="cm"># ... 还有 Eva行政、Kai销售、Nova内容、Lex法务、MiaHR</span>
+}
+
+<span class="cm"># 流式对话 — SSE 实时输出</span>
+<span class="kw">def</span> <span class="fn">chat_stream</span>(messages):
+    <span class="kw">for</span> chunk <span class="kw">in</span> ai_client.chat.completions.create(
+        model=<span class="str">"deepseek-chat"</span>,
+        messages=messages,
+        stream=<span class="kw">True</span>
+    ):
+        <span class="kw">yield</span> chunk.choices[<span class="num">0</span>].delta.content</pre>
+                </div>
+            </div>
+
+            <div class="showcase-features">
+                <div class="showcase-feat reveal">
+                    <div class="feat-icon">🤖</div>
+                    <h5 data-t="showcase_feat1_title">多角色 AI 对话</h5>
+                    <p data-t="showcase_feat1_desc">8大数字员工独立人格，流式逐字输出，真实自然的对话体验</p>
+                </div>
+                <div class="showcase-feat reveal">
+                    <div class="feat-icon">👤</div>
+                    <h5 data-t="showcase_feat2_title">用户认证系统</h5>
+                    <p data-t="showcase_feat2_desc">bcrypt 加密 + JWT 认证，对话历史云端保存，支持多用户隔离</p>
+                </div>
+                <div class="showcase-feat reveal">
+                    <div class="feat-icon">💳</div>
+                    <h5 data-t="showcase_feat3_title">订阅套餐管理</h5>
+                    <p data-t="showcase_feat3_desc">多档位订阅计划，用量统计与限制，模型分级调用策略</p>
+                </div>
+                <div class="showcase-feat reveal">
+                    <div class="feat-icon">📱</div>
+                    <h5 data-t="showcase_feat4_title">响应式前端</h5>
+                    <p data-t="showcase_feat4_desc">纯 HTML/CSS/JS 实现，Apple 风格设计，完美适配移动端</p>
+                </div>
+            </div>
+
+            <div class="code-preview reveal">
+                <div class="code-preview-header">
+                    <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+                    <span>models.py — Database ORM &amp; Subscription System</span>
+                </div>
+                <pre><span class="kw">class</span> <span class="fn">User</span>(db.Model):
+    id = db.Column(db.Integer, primary_key=<span class="kw">True</span>)
+    username = db.Column(db.String(<span class="num">80</span>), unique=<span class="kw">True</span>, nullable=<span class="kw">False</span>)
+    password_hash = db.Column(db.String(<span class="num">120</span>), nullable=<span class="kw">False</span>)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+<span class="kw">class</span> <span class="fn">Conversation</span>(db.Model):
+    id = db.Column(db.Integer, primary_key=<span class="kw">True</span>)
+    user_id = db.Column(db.Integer, db.ForeignKey(<span class="str">'user.id'</span>))
+    employee_id = db.Column(db.String(<span class="num">20</span>))
+    messages_json = db.Column(db.Text)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+
+<span class="kw">class</span> <span class="fn">Subscription</span>(db.Model):
+    <span class="cm"># 订阅套餐：免费版/专业版/企业版</span>
+    user_id = db.Column(db.Integer, db.ForeignKey(<span class="str">'user.id'</span>))
+    plan_id = db.Column(db.Integer, db.ForeignKey(<span class="str">'plan.id'</span>))
+    status = db.Column(db.String(<span class="num">20</span>), default=<span class="str">'active'</span>)
+    max_calls = db.Column(db.Integer)
+    used_calls = db.Column(db.Integer, default=<span class="num">0</span>)</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag">04 / Experience</div>
+                <h2 class="section-title"><span data-t="exp_title">工作</span> <span class="gradient" data-t="exp_exp">经历</span></h2>
+                <p class="section-desc" data-t="exp_subtitle">从设计院到运营商再到产品公司，每一步都踏在通信技术演进的关键节点</p>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot current"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <span class="timeline-role" data-t="exp1_role">SDN 控制器产品经理</span>
+                            <span class="timeline-time">2020.04 - <span data-t="present">至今</span></span>
+                        </div>
+                        <div class="timeline-company" data-t="exp1_company">某通信科技公司A · 通信/电信/网络设备</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li data-t="exp1_1">定义公司 SDN 控制器产品整体架构，制定从传统网管向云网融合演进的产品路线图</li>
+                                <li data-t="exp1_2">管控产品全生命周期，与研发团队共同设计满足迭代需求的整体架构</li>
+                                <li data-t="exp1_3">深入理解客户数字化转型需求，形成精准的需求文档与产品方案</li>
+                                <li data-t="exp1_4">精通各类组件特性，在产品演进中平衡技术创新与工程实现</li>
+                                <li data-t="exp1_5">持续跟踪 AI 在网络自治领域的前沿进展，探索 AI 赋能网络运维的可行性</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <span class="timeline-role" data-t="exp2_role">产品经理 / 项目经理</span>
+                            <span class="timeline-time">2015.12 - 2020.04</span>
+                        </div>
+                        <div class="timeline-company" data-t="exp2_company">某通信科技公司B · 通信/电信/网络设备</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li data-t="exp2_1">主导四川电信智能网管采集适配及大数据中心平台建设，实现烟囱化系统的统一采集</li>
+                                <li data-t="exp2_2">负责政企专线自动开通征询系统，实现 VPN、互联网专线、云专线等业务的自动化开通</li>
+                                <li data-t="exp2_3">设计关系数据库（MySQL）与内存数据库（Redis）模型，完成内外部接口设计</li>
+                                <li data-t="exp2_4">梳理产品业务逻辑，实现模块化设计，具备快速产品化能力</li>
+                                <li data-t="exp2_5">制定产品迭代计划与版本控制策略，保障项目按期交付</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <span class="timeline-role" data-t="exp3_role">产品经理 / 项目经理</span>
+                            <span class="timeline-time">2014.06 - 2015.12</span>
+                        </div>
+                        <div class="timeline-company" data-t="exp3_company">某通信科技公司C · 通信/电信/网络设备</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li data-t="exp3_1">负责四川电信端到端接入适配平台建设，直接管理 OLT 网元实现采集与控制</li>
+                                <li data-t="exp3_2">参与端到端综合操作平台建设，整合 AAA、ITMS、IPTV 等多平台能力</li>
+                                <li data-t="exp3_3">收集客户需求形成需求分析文档，与研发团队沟通实现产品改造</li>
+                                <li data-t="exp3_4">跟踪项目验收进度，确保按时交付并达到预期效果</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <span class="timeline-role" data-t="exp4_role">技术支持 / 维护经理</span>
+                            <span class="timeline-time">2010.01 - 2014.06</span>
+                        </div>
+                        <div class="timeline-company" data-t="exp4_company">某通信科技公司D · 通信/电信/网络设备</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li data-t="exp4_1">负责四川移动无线网优平台，覆盖 2G/3G/4G 基站性能、配置、测量报告采集分析</li>
+                                <li data-t="exp4_2">为基站优化、智能天线角度调试、MIMO 基站、室分基站优化提供数据支撑</li>
+                                <li data-t="exp4_3">收集客户改造需求，形成需求文档并与研发团队协同实现</li>
+                                <li data-t="exp4_4">负责产品测试、实施验证及项目验收进度跟踪</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-card">
+                        <div class="timeline-header">
+                            <span class="timeline-role" data-t="exp5_role">设计员</span>
+                            <span class="timeline-time">2007.03 - 2008.01</span>
+                        </div>
+                        <div class="timeline-company" data-t="exp5_company">某通信规划设计院 · 通信规划设计</div>
+                        <div class="timeline-desc">
+                            <ul>
+                                <li data-t="exp5_1">参与通信网络的规划设计工作，输出技术方案与设计图纸</li>
+                                <li data-t="exp5_2">为后续深入通信行业奠定扎实的理论基础与工程视角</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="section" id="projects">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag">05 / Projects</div>
+                <h2 class="section-title"><span data-t="proj_title">项目</span> <span class="gradient" data-t="proj_exp">经验</span></h2>
+                <p class="section-desc" data-t="proj_subtitle">从底层网管采集到上层智能分析，每一个项目都是技术与业务的深度融合</p>
+            </div>
+
+            <div class="projects-grid">
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-title" data-t="proj1_title">SDN 控制器产品定义与演进</span>
+                        <span class="project-time">2020 - <span data-t="present">至今</span></span>
+                    </div>
+                    <div class="project-company" data-t="proj1_company">某通信科技公司A</div>
+                    <p class="project-desc" data-t="proj1_desc">
+                        面向数字时代网络云化需求，定义公司 SDN 控制器产品架构。实现网络云化、云网络与广域网融合，资源统一定义与封装，端到端路径与 SLA 的智能化控制。产品逐步迭代，支持 5G 承载网、云专线等场景。
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">SDN</span><span class="project-tag">NFV</span><span class="project-tag" data-t="tag_cloud">云网融合</span><span class="project-tag">5G承载</span><span class="project-tag" data-t="tag_product">产品规划</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-title" data-t="proj2_title">智能网管采集适配及大数据中心平台</span>
+                        <span class="project-time">2015 - 2020</span>
+                    </div>
+                    <div class="project-company" data-t="proj2_company">某通信科技公司B / 四川电信</div>
+                    <p class="project-desc" data-t="proj2_desc">
+                        打破四川电信分专业、分厂家的烟囱式网管架构，构建统一采集和网络大数据平台。通过采集层、处理层、应用层三层解耦，实现采集、控制、存储建模、对外共享的完整体系。
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag" data-t="tag_bigdata">大数据</span><span class="project-tag">Hadoop</span><span class="project-tag" data-t="tag_collect">数据采集</span><span class="project-tag" data-t="tag_modeling">数据建模</span><span class="project-tag" data-t="tag_arch">架构设计</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-title" data-t="proj3_title">政企专线自动开通征询系统</span>
+                        <span class="project-time">2017 - <span data-t="present">至今</span></span>
+                    </div>
+                    <div class="project-company" data-t="proj3_company">某通信科技公司B / 四川电信</div>
+                    <p class="project-desc" data-t="proj3_desc">
+                        基于智能网管采集数据构建政企资源树，实现政企专线业务（VPN、互联网专线、云专线、云专网、精品 OTN 专线）的自动开通。通过自动算路、IP 计算、VLAN 分配等能力实现配置编排下发。
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag" data-t="tag_orchestration">自动编排</span><span class="project-tag" data-t="tag_resource">资源树</span><span class="project-tag">OTN</span><span class="project-tag">MySQL</span><span class="project-tag">Redis</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-title" data-t="proj4_title">端到端接入适配平台</span>
+                        <span class="project-time">2014 - 2015</span>
+                    </div>
+                    <div class="project-company" data-t="proj4_company">某通信科技公司C / 四川电信</div>
+                    <p class="project-desc" data-t="proj4_desc">
+                        建立接入适配平台替代传统 PON 网管，直接管理 OLT 网元，实现从终端到数据网的全流程贯通。平台具备设备采集、配置下发、性能监控等核心能力。
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">PON</span><span class="project-tag">OLT</span><span class="project-tag" data-t="tag_access">接入网</span><span class="project-tag" data-t="tag_device">设备管理</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-title" data-t="proj5_title">端到端综合操作平台</span>
+                        <span class="project-time">2014 - 2015</span>
+                    </div>
+                    <div class="project-company" data-t="proj5_company">某通信科技公司C / 四川电信</div>
+                    <p class="project-desc" data-t="proj5_desc">
+                        整合 AAA、ITMS、IPTV 等多平台能力，建立统一的综合操作平台。通过总线 API 实现跨平台数据交互与业务流程编排，是运营商 IT 系统集中化演进的重要实践。
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag" data-t="tag_api">API总线</span><span class="project-tag" data-t="tag_integration">系统集成</span><span class="project-tag">IPTV</span><span class="project-tag">ITMS</span>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-header">
+                        <span class="project-title" data-t="proj6_title">无线网优平台</span>
+                        <span class="project-time">2010 - 2014</span>
+                    </div>
+                    <div class="project-company" data-t="proj6_company">某通信科技公司D / 四川移动</div>
+                    <p class="project-desc" data-t="proj6_desc">
+                        面向 2G/3G/4G 无线基站的性能、配置、测量报告（MR）采集与综合分析平台。为基站优化、智能天线角度调试、MIMO 优化、室分优化提供数据和分析手段。
+                    </p>
+                    <div class="project-tags">
+                        <span class="project-tag">2G/3G/4G</span><span class="project-tag">MR分析</span><span class="project-tag" data-t="tag_opt">网络优化</span><span class="project-tag">MIMO</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills-section" id="skills">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag">06 / Skills</div>
+                <h2 class="section-title"><span data-t="skills_title">技能</span> <span class="gradient" data-t="skills_matrix">矩阵</span></h2>
+                <p class="section-desc" data-t="skills_subtitle">技术深度与业务广度的平衡，是驾驭复杂系统的关键</p>
+            </div>
+
+            <div class="skills-grid">
+                <div class="skill-category reveal">
+                    <h4><span class="dot"></span> AI / LLM</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">LLM App Dev <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">Prompt Engineering <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">RAG / Vector DB <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">AI Agent Design <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">Fine-tuning (LoRA) <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">AI Product Mgmt <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <h4><span class="dot"></span> Programming</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">Python <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">Shell / Bash <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">Perl <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">SQL <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">HTML / CSS / JS <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span><span class="level-dot"></span></span></div>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <h4><span class="dot"></span> Database / Middleware</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">MySQL <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">Oracle <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">Redis <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">Hadoop <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">OpenStack <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">FAISS / Milvus <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span><span class="level-dot"></span></span></div>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <h4><span class="dot"></span> Telecom Network</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">SDN / NFV <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">5G Transport <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">OTN / SDH / WDM <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">IPRAN / SW / MSE <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">PON / OLT Access <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">CDN / IDC <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <h4><span class="dot"></span> Product / Management</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">Requirements Analysis <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">Architecture Design <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">Project Mgmt (PMP) <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">Agile (ACP) <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">Axure Prototyping <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                    </div>
+                </div>
+
+                <div class="skill-category reveal">
+                    <h4><span class="dot"></span> Tools / Platform</h4>
+                    <div class="skill-items">
+                        <div class="skill-item">Git / GitHub <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">Docker <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">Linux <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span></span></div>
+                        <div class="skill-item">Claude API <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">OpenAI API <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                        <div class="skill-item">Flask / FastAPI <span class="level"><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot active"></span><span class="level-dot"></span></span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <div class="section-tag">07 / Contact</div>
+                <h2 class="section-title"><span data-t="contact_title">联系</span> <span class="gradient" data-t="contact_me">我</span></h2>
+                <p class="section-desc" data-t="contact_subtitle">期待与志同道合的伙伴，共同探索 AI 与通信技术的无限可能</p>
+            </div>
+
+            <div class="contact-grid reveal">
+                <a href="tel:158****8967" class="contact-item">
+                    <span class="icon">📱</span><span>158****8967</span>
+                </a>
+                <a href="mailto:44490661@qq.com" class="contact-item">
+                    <span class="icon">✉️</span><span>44490661@qq.com</span>
+                </a>
+                <div class="contact-item">
+                    <span class="icon">💬</span><span>微信：44490661</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">🐧</span><span>QQ：44490661</span>
+                </div>
+                <a href="https://github.com/sunboygavin" target="_blank" class="contact-item">
+                    <span class="icon">🐙</span><span>github.com/sunboygavin</span>
+                </a>
+                <div class="contact-item">
+                    <span class="icon">📍</span><span data-t="contact_location">四川 · 成都</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2025 刘俊 · <span data-t="footer_tag">AI 产品专家 × 全栈开发工程师</span> · <span data-t="footer_slogan">用技术创造价值</span></p>
+    </footer>
+
+    <script>
+    // ===== Translations =====
+    const i18n = {
+        zh: {
+            nav_about: '关于', nav_ai: 'AI能力', nav_showcase: 'AI案例', nav_exp: '经历',
+            nav_proj: '项目', nav_skills: '技能', nav_contact: '联系',
+            hero_badge: '正在寻找 AI 产品方向机会',
+            hero_title_1: 'AI 产品专家', hero_title_2: '全栈开发工程师',
+            hero_desc: '15年+ 通信与网络领域深耕，从传统网管到 SDN/NFV 云网融合，再到 AI 智能体应用。\n具备快速 AI Coding 能力，独立完成企业级 AI 数字员工平台全栈开发。',
+            stat_years: '年行业经验', stat_projects: '大型项目交付', stat_ai: 'AI 数字员工', stat_cert: '国际认证',
+            about_title: '关于', about_me: '我', about_subtitle: '通信行业老兵，AI 时代新探索者，持续学习与创新是我的核心竞争力',
+            basic_info: '基本信息', info_name: '姓名', info_degree: '学历', info_degree_val: '本科 / 工学学士',
+            info_school: '院校', info_major: '专业', info_major_val: '电子信息工程', info_location: '所在地',
+            info_exp: '工作年限', info_exp_val: '15 年以上', info_english: '英语能力',
+            profile_title: '个人简介',
+            profile_p1: '作为一名深耕通信行业超过 15 年的技术产品人，我亲历了从 2G/3G 到 5G 的网络演进，从传统网管到 SDN/NFV 云网融合的技术变革。如今，我将视野拓展到人工智能领域，致力于探索 AI 在通信网络运维、智能客服、数据分析等场景的落地应用。',
+            profile_p2: '我具备扎实的技术功底（Python/Shell/Perl 编程、数据库设计、大数据架构）与丰富的产品管理经验（需求分析、架构设计、项目交付），能够跨越技术与产品的边界，将复杂的 AI 技术转化为可落地的商业产品。',
+            profile_p3: '尤为重要的是，我具备快速 AI Coding 能力，能够独立完成从需求分析到全栈开发的完整流程。以 Findyou AI 数字员工平台为例，我在短时间内完成了包含 8 大 AI 角色、用户系统、订阅管理、流式对话等功能的完整 SaaS 平台开发。',
+            ai_title: 'AI', ai_core: '核心能力',
+            ai_subtitle: '基于通信行业深厚积累，融合前沿 AI 技术，构建面向产业的智能解决方案',
+            ai_card1_title: 'AI Agent 架构设计',
+            ai_card1_desc: '深入理解 LLM 驱动的智能体架构，能够设计多 Agent 协作系统。熟练运用 ReAct、CoT、ToT 等推理模式，结合 Function Calling 实现工具调用型 Agent。具备将复杂业务流程拆解为 Agent 工作流的能力。',
+            ai_card2_title: '大模型应用开发',
+            ai_card2_desc: '熟练掌握 Claude、GPT、DeepSeek、通义千问等主流大模型的 API 调用与调优。擅长 Prompt Engineering，能够设计高效提示模板提升模型输出质量。具备基于 RAG 架构构建知识库问答系统的能力，熟悉向量数据库应用。',
+            ai_card3_title: 'AIOps 智能运维',
+            ai_card3_desc: '结合 15 年通信网络运维经验，将 AI 能力注入网络运维场景。熟悉异常检测、根因分析、预测性维护等 AIOps 核心能力。能够利用时序数据分析、日志挖掘等技术实现网络故障的智能预警与自动化处理。',
+            ai_card4_title: '模型微调与部署',
+            ai_card4_desc: '了解大模型微调技术（LoRA、QLoRA、全量微调），能够针对垂直领域数据进行模型优化。熟悉模型量化与蒸馏技术，具备在有限算力环境下部署大模型的能力。了解 Ollama、vLLM、TGI 等推理框架的使用。',
+            ai_card5_title: 'AI 产品规划',
+            ai_card5_desc: '具备从 0 到 1 构建 AI 产品的完整能力，包括市场调研、需求分析、MVP 设计、产品迭代。擅长将 AI 技术与业务场景深度结合，设计具有商业价值的 AI 解决方案。熟悉 AI 产品的商业模式与定价策略。',
+            ai_card6_title: 'AI × 通信融合',
+            ai_card6_desc: '独特优势在于通信行业知识与 AI 技术的跨界融合。深入理解 SDN/NFV、5G 网络架构、云网融合等技术体系，能够将 AI 能力精准植入网络规划、资源调度、业务编排等核心环节，推动通信网络的智能化演进。',
+            skill_llm: 'LLM 应用开发', skill_prompt: 'Prompt Engineering', skill_rag: 'RAG 知识库构建',
+            skill_agent: 'AI Agent 设计', skill_finetune: '模型微调 (LoRA/QLoRA)', skill_aiproduct: 'AI 产品规划与管理',
+            showcase_title: 'AI Coding', showcase_case: '实战案例',
+            showcase_subtitle: '以 Findyou 企业级 AI 数字员工平台为例，展示从 0 到 1 的全栈 AI 开发能力',
+            showcase_live: '线上运行中 · github.com/sunboygavin/ned-code',
+            showcase_project: 'Findyou — 企业级 AI 数字员工平台',
+            showcase_desc: '8大岗位 AI 数字员工，云上 SaaS + 内网私有化双轨部署，成本仅为真人十分之一。每位 AI 员工拥有独立人格与专业能力，基于 DeepSeek 大模型实现真实对话交互。独立完成从需求分析、架构设计、前后端开发到部署运维的全流程，充分证明 FDE（Full-Stack Developer Engineer）能力。',
+            showcase_stat1: 'AI 数字员工', showcase_stat2: '行代码', showcase_stat3: '独立开发', showcase_stat4: '快速交付',
+            showcase_feat1_title: '多角色 AI 对话', showcase_feat1_desc: '8大数字员工独立人格，流式逐字输出，真实自然的对话体验',
+            showcase_feat2_title: '用户认证系统', showcase_feat2_desc: 'bcrypt 加密 + JWT 认证，对话历史云端保存，支持多用户隔离',
+            showcase_feat3_title: '订阅套餐管理', showcase_feat3_desc: '多档位订阅计划，用量统计与限制，模型分级调用策略',
+            showcase_feat4_title: '响应式前端', showcase_feat4_desc: '纯 HTML/CSS/JS 实现，Apple 风格设计，完美适配移动端',
+            present: '至今',
+            exp_title: '工作', exp_exp: '经历', exp_subtitle: '从设计院到运营商再到产品公司，每一步都踏在通信技术演进的关键节点',
+            exp1_role: 'SDN 控制器产品经理', exp1_company: '某通信科技公司A · 通信/电信/网络设备',
+            exp1_1: '定义公司 SDN 控制器产品整体架构，制定从传统网管向云网融合演进的产品路线图',
+            exp1_2: '管控产品全生命周期，与研发团队共同设计满足迭代需求的整体架构',
+            exp1_3: '深入理解客户数字化转型需求，形成精准的需求文档与产品方案',
+            exp1_4: '精通各类组件特性，在产品演进中平衡技术创新与工程实现',
+            exp1_5: '持续跟踪 AI 在网络自治领域的前沿进展，探索 AI 赋能网络运维的可行性',
+            exp2_role: '产品经理 / 项目经理', exp2_company: '某通信科技公司B · 通信/电信/网络设备',
+            exp2_1: '主导四川电信智能网管采集适配及大数据中心平台建设，实现烟囱化系统的统一采集',
+            exp2_2: '负责政企专线自动开通征询系统，实现 VPN、互联网专线、云专线等业务的自动化开通',
+            exp2_3: '设计关系数据库（MySQL）与内存数据库（Redis）模型，完成内外部接口设计',
+            exp2_4: '梳理产品业务逻辑，实现模块化设计，具备快速产品化能力',
+            exp2_5: '制定产品迭代计划与版本控制策略，保障项目按期交付',
+            exp3_role: '产品经理 / 项目经理', exp3_company: '某通信科技公司C · 通信/电信/网络设备',
+            exp3_1: '负责四川电信端到端接入适配平台建设，直接管理 OLT 网元实现采集与控制',
+            exp3_2: '参与端到端综合操作平台建设，整合 AAA、ITMS、IPTV 等多平台能力',
+            exp3_3: '收集客户需求形成需求分析文档，与研发团队沟通实现产品改造',
+            exp3_4: '跟踪项目验收进度，确保按时交付并达到预期效果',
+            exp4_role: '技术支持 / 维护经理', exp4_company: '某通信科技公司D · 通信/电信/网络设备',
+            exp4_1: '负责四川移动无线网优平台，覆盖 2G/3G/4G 基站性能、配置、测量报告采集分析',
+            exp4_2: '为基站优化、智能天线角度调试、MIMO 基站、室分基站优化提供数据支撑',
+            exp4_3: '收集客户改造需求，形成需求文档并与研发团队协同实现',
+            exp4_4: '负责产品测试、实施验证及项目验收进度跟踪',
+            exp5_role: '设计员', exp5_company: '某通信规划设计院 · 通信规划设计',
+            exp5_1: '参与通信网络的规划设计工作，输出技术方案与设计图纸',
+            exp5_2: '为后续深入通信行业奠定扎实的理论基础与工程视角',
+            proj_title: '项目', proj_exp: '经验', proj_subtitle: '从底层网管采集到上层智能分析，每一个项目都是技术与业务的深度融合',
+            proj1_title: 'SDN 控制器产品定义与演进', proj1_company: '某通信科技公司A',
+            proj1_desc: '面向数字时代网络云化需求，定义公司 SDN 控制器产品架构。实现网络云化、云网络与广域网融合，资源统一定义与封装，端到端路径与 SLA 的智能化控制。产品逐步迭代，支持 5G 承载网、云专线等场景。',
+            tag_cloud: '云网融合', tag_product: '产品规划',
+            proj2_title: '智能网管采集适配及大数据中心平台', proj2_company: '某通信科技公司B / 四川电信',
+            proj2_desc: '打破四川电信分专业、分厂家的烟囱式网管架构，构建统一采集和网络大数据平台。通过采集层、处理层、应用层三层解耦，实现采集、控制、存储建模、对外共享的完整体系。',
+            tag_bigdata: '大数据', tag_collect: '数据采集', tag_modeling: '数据建模', tag_arch: '架构设计',
+            proj3_title: '政企专线自动开通征询系统', proj3_company: '某通信科技公司B / 四川电信',
+            proj3_desc: '基于智能网管采集数据构建政企资源树，实现政企专线业务（VPN、互联网专线、云专线、云专网、精品 OTN 专线）的自动开通。通过自动算路、IP 计算、VLAN 分配等能力实现配置编排下发。',
+            tag_orchestration: '自动编排', tag_resource: '资源树',
+            proj4_title: '端到端接入适配平台', proj4_company: '某通信科技公司C / 四川电信',
+            proj4_desc: '建立接入适配平台替代传统 PON 网管，直接管理 OLT 网元，实现从终端到数据网的全流程贯通。平台具备设备采集、配置下发、性能监控等核心能力。',
+            tag_access: '接入网', tag_device: '设备管理',
+            proj5_title: '端到端综合操作平台', proj5_company: '某通信科技公司C / 四川电信',
+            proj5_desc: '整合 AAA、ITMS、IPTV 等多平台能力，建立统一的综合操作平台。通过总线 API 实现跨平台数据交互与业务流程编排，是运营商 IT 系统集中化演进的重要实践。',
+            tag_api: 'API总线', tag_integration: '系统集成',
+            proj6_title: '无线网优平台', proj6_company: '某通信科技公司D / 四川移动',
+            proj6_desc: '面向 2G/3G/4G 无线基站的性能、配置、测量报告（MR）采集与综合分析平台。为基站优化、智能天线角度调试、MIMO 优化、室分优化提供数据和分析手段。',
+            tag_opt: '网络优化',
+            skills_title: '技能', skills_matrix: '矩阵', skills_subtitle: '技术深度与业务广度的平衡，是驾驭复杂系统的关键',
+            contact_title: '联系', contact_me: '我', contact_subtitle: '期待与志同道合的伙伴，共同探索 AI 与通信技术的无限可能',
+            contact_location: '四川 · 成都',
+            footer_tag: 'AI 产品专家 × 全栈开发工程师', footer_slogan: '用技术创造价值'
+        },
+        en: {
+            nav_about: 'About', nav_ai: 'AI Skills', nav_showcase: 'Showcase', nav_exp: 'Experience',
+            nav_proj: 'Projects', nav_skills: 'Skills', nav_contact: 'Contact',
+            hero_badge: 'Open to AI Product Opportunities',
+            hero_title_1: 'AI Product Expert', hero_title_2: 'Full-Stack Developer',
+            hero_desc: '15+ years in telecom & networking, from legacy NMS to SDN/NFV cloud convergence, and now AI agent applications.\nRapid AI Coding capability — independently built enterprise-grade AI digital employee platform.',
+            stat_years: 'Years Experience', stat_projects: 'Major Projects', stat_ai: 'AI Employees', stat_cert: 'Certifications',
+            about_title: 'About', about_me: 'Me', about_subtitle: 'Telecom veteran, AI-era explorer. Continuous learning and innovation are my core strengths.',
+            basic_info: 'Basic Info', info_name: 'Name', info_degree: 'Degree', info_degree_val: "Bachelor's / Engineering",
+            info_school: 'University', info_major: 'Major', info_major_val: 'Electronic Information Engineering', info_location: 'Location',
+            info_exp: 'Experience', info_exp_val: '15+ Years', info_english: 'English',
+            profile_title: 'Profile',
+            profile_p1: 'As a technologist with 15+ years in the telecom industry, I have witnessed the network evolution from 2G/3G to 5G, and the technological transformation from legacy NMS to SDN/NFV cloud convergence. Today, I am expanding into AI, exploring applications in network operations, intelligent customer service, and data analytics.',
+            profile_p2: 'I possess solid technical skills (Python/Shell/Perl programming, database design, big data architecture) and extensive product management experience (requirements analysis, architecture design, project delivery), bridging the gap between technology and product to transform complex AI tech into actionable business solutions.',
+            profile_p3: 'Most importantly, I have rapid AI Coding capability, able to independently complete the full cycle from requirements to full-stack development. The Findyou AI digital employee platform — built in short time with 8 AI roles, user system, subscription management, and streaming chat — proves my FDE (Full-Stack Developer Engineer) skills.',
+            ai_title: 'AI', ai_core: 'Core Capabilities',
+            ai_subtitle: 'Leveraging deep telecom expertise combined with cutting-edge AI technology to build industry-focused intelligent solutions',
+            ai_card1_title: 'AI Agent Architecture',
+            ai_card1_desc: 'Deep understanding of LLM-driven agent architecture, capable of designing multi-agent collaborative systems. Proficient in ReAct, CoT, ToT reasoning patterns, combined with Function Calling for tool-use agents. Able to decompose complex business workflows into agent orchestration.',
+            ai_card2_title: 'LLM Application Development',
+            ai_card2_desc: 'Proficient in API integration and optimization of major LLMs including Claude, GPT, DeepSeek, and Qwen. Expert in Prompt Engineering with efficient prompt template design. Capable of building RAG-based knowledge base Q&A systems with vector database expertise (FAISS, Milvus).',
+            ai_card3_title: 'AIOps Intelligent Operations',
+            ai_card3_desc: 'Combining 15 years of telecom network operations experience with AI capabilities. Familiar with anomaly detection, root cause analysis, and predictive maintenance. Utilizes time-series data analysis and log mining for intelligent fault prediction and automated remediation.',
+            ai_card4_title: 'Model Fine-tuning & Deployment',
+            ai_card4_desc: 'Knowledgeable in fine-tuning techniques (LoRA, QLoRA, full fine-tuning) for domain-specific optimization. Familiar with model quantization and distillation. Experienced with inference frameworks including Ollama, vLLM, and TGI for resource-constrained deployments.',
+            ai_card5_title: 'AI Product Planning',
+            ai_card5_desc: 'Full-cycle AI product development from 0 to 1, including market research, requirements analysis, MVP design, and iterative development. Excels at deeply integrating AI technology with business scenarios to design commercially valuable solutions. Familiar with AI product business models and pricing strategies.',
+            ai_card6_title: 'AI × Telecom Convergence',
+            ai_card6_desc: 'Unique advantage in cross-domain fusion of telecom expertise and AI technology. Deep understanding of SDN/NFV, 5G architecture, and cloud-network convergence. Able to precisely embed AI capabilities into network planning, resource scheduling, and service orchestration to drive intelligent network evolution.',
+            skill_llm: 'LLM Application Dev', skill_prompt: 'Prompt Engineering', skill_rag: 'RAG / Vector DB',
+            skill_agent: 'AI Agent Design', skill_finetune: 'Model Fine-tuning', skill_aiproduct: 'AI Product Management',
+            showcase_title: 'AI Coding', showcase_case: 'Showcase',
+            showcase_subtitle: 'The Findyou enterprise AI digital employee platform demonstrates full-stack AI development from 0 to 1',
+            showcase_live: 'Live · github.com/sunboygavin/ned-code',
+            showcase_project: 'Findyou — Enterprise AI Digital Employee Platform',
+            showcase_desc: '8 AI digital employees across business functions, SaaS + private deployment dual-track, at one-tenth the cost of human staff. Each AI employee has independent personality and expertise powered by DeepSeek LLM. Independently completed the full cycle from requirements to architecture to development to deployment, demonstrating FDE (Full-Stack Developer Engineer) capability.',
+            showcase_stat1: 'AI Employees', showcase_stat2: 'Lines of Code', showcase_stat3: 'Solo Built', showcase_stat4: 'Rapid Delivery',
+            showcase_feat1_title: 'Multi-Role AI Chat', showcase_feat1_desc: '8 digital employees with distinct personalities, streaming real-time output for natural conversation experience',
+            showcase_feat2_title: 'Auth System', showcase_feat2_desc: 'bcrypt encryption + JWT authentication, conversation history cloud sync, multi-user isolation',
+            showcase_feat3_title: 'Subscription Plans', showcase_feat3_desc: 'Multi-tier subscription plans with usage tracking and limits, model-tiered calling strategy',
+            showcase_feat4_title: 'Responsive Frontend', showcase_feat4_desc: 'Pure HTML/CSS/JS with Apple-inspired design, fully mobile-responsive',
+            present: 'Present',
+            exp_title: 'Work', exp_exp: 'Experience', exp_subtitle: 'From design institute to operator to product company — every step at a key node of telecom evolution',
+            exp1_role: 'SDN Controller Product Manager', exp1_company: 'WinYou Info · Telecom/Networking',
+            exp1_1: 'Defined overall SDN controller product architecture and roadmap from legacy NMS to cloud-network convergence',
+            exp1_2: 'Managed full product lifecycle, collaborating with R&D on iterative architecture design',
+            exp1_3: 'Deeply understood customer digital transformation needs, producing precise requirement docs and product proposals',
+            exp1_4: 'Mastered component characteristics to balance tech innovation with engineering feasibility',
+            exp1_5: 'Tracked AI advancements in network autonomy and explored AI-powered network operations',
+            exp2_role: 'Product Manager / Project Manager', exp2_company: 'Nanjing 某通信科技公司B · Telecom/Networking',
+            exp2_1: 'Led Sichuan Telecom intelligent NMS data collection and big data platform, unifying siloed systems',
+            exp2_2: 'Managed government/enterprise专线 auto-provisioning system for VPN, Internet专线, cloud专线 automation',
+            exp2_3: 'Designed MySQL and Redis data models, completed internal and external API design',
+            exp2_4: 'Structured product business logic with modular design for rapid productization',
+            exp2_5: 'Established product iteration plans and version control to ensure on-time delivery',
+            exp3_role: 'Product Manager / Project Manager', exp3_company: '某通信科技公司C · Telecom/Networking',
+            exp3_1: 'Built end-to-end access adapter platform managing OLT elements for collection and control',
+            exp3_2: 'Participated in integrated operations platform integrating AAA, ITMS, IPTV platforms',
+            exp3_3: 'Gathered customer requirements into analysis docs, coordinated with R&D for product enhancements',
+            exp3_4: 'Tracked project acceptance progress to ensure on-time delivery with expected outcomes',
+            exp4_role: 'Tech Support / Maintenance Manager', exp4_company: 'Boco Inter-Telecom · Telecom/Networking',
+            exp4_1: 'Managed Sichuan Mobile wireless network optimization platform covering 2G/3G/4G base station PM, CM, MR analysis',
+            exp4_2: 'Provided data support for base station optimization, smart antenna tuning, MIMO and indoor coverage optimization',
+            exp4_3: 'Collected customer enhancement needs, created requirement docs and coordinated with R&D',
+            exp4_4: 'Handled product testing, deployment validation, and project acceptance tracking',
+            exp5_role: 'Designer', exp5_company: '某通信规划设计院 · Telecom Design',
+            exp5_1: 'Participated in telecom network planning and design, producing technical proposals and drawings',
+            exp5_2: 'Established solid theoretical foundation and engineering perspective for telecom career',
+            proj_title: 'Project', proj_exp: 'Experience', proj_subtitle: 'From底层 NMS collection to intelligent analytics — every project is deep tech-business integration',
+            proj1_title: 'SDN Controller Product Definition & Evolution', proj1_company: 'WinYou Info',
+            proj1_desc: 'For digital-era network cloudification needs, defined SDN controller product architecture. Achieved network cloudification, cloud-WAN convergence, unified resource definition and encapsulation, end-to-end path and SLA intelligent control. Iteratively evolved to support 5G transport and cloud专线 scenarios.',
+            tag_cloud: 'Cloud Convergence', tag_product: 'Product Planning',
+            proj2_title: 'Intelligent NMS Collection & Big Data Platform', proj2_company: 'Nanjing 某通信科技公司B / Sichuan Telecom',
+            proj2_desc: "Broke Sichuan Telecom's siloed NMS architecture by domain/vendor. Built unified collection and big data platform through collection/processing/application layer decoupling, achieving collection, control, storage modeling, and external sharing.",
+            tag_bigdata: 'Big Data', tag_collect: 'Data Collection', tag_modeling: 'Data Modeling', tag_arch: 'Architecture',
+            proj3_title: 'Government/Enterprise专线 Auto-Provisioning', proj3_company: 'Nanjing 某通信科技公司B / Sichuan Telecom',
+            proj3_desc: 'Built government/enterprise resource tree from intelligent NMS data, achieving auto-provisioning for VPN, Internet专线, cloud专线, cloud专网, premium OTN专线. Through auto-routing, IP calculation, VLAN allocation for configuration orchestration.',
+            tag_orchestration: 'Auto Orchestration', tag_resource: 'Resource Tree',
+            proj4_title: 'End-to-End Access Adapter Platform', proj4_company: '某通信科技公司C / Sichuan Telecom',
+            proj4_desc: 'Replaced traditional PON NMS with access adapter platform directly managing OLT elements. Achieved end-to-end flow from terminal to data network with device collection, config dispatch, and performance monitoring.',
+            tag_access: 'Access Network', tag_device: 'Device Mgmt',
+            proj5_title: 'End-to-End Integrated Operations Platform', proj5_company: '某通信科技公司C / Sichuan Telecom',
+            proj5_desc: 'Integrated AAA, ITMS, IPTV platforms into unified operations platform. Cross-platform data exchange and business process orchestration via bus API — a key practice in operator IT system centralization.',
+            tag_api: 'API Bus', tag_integration: 'System Integration',
+            proj6_title: 'Wireless Network Optimization Platform', proj6_company: 'Boco Inter-Telecom / Sichuan Mobile',
+            proj6_desc: 'Performance, configuration, and measurement report (MR) collection and analysis platform for 2G/3G/4G base stations. Provided data and analytics for base station optimization, smart antenna tuning, MIMO optimization, and indoor coverage optimization.',
+            tag_opt: 'Network Optimization',
+            skills_title: 'Skills', skills_matrix: 'Matrix', skills_subtitle: 'Balancing technical depth with business breadth is key to mastering complex systems',
+            contact_title: 'Contact', contact_me: 'Me', contact_subtitle: 'Looking forward to exploring the infinite possibilities of AI and telecom technology with like-minded partners',
+            contact_location: 'Chengdu, Sichuan, China',
+            footer_tag: 'AI Product Expert × Full-Stack Developer', footer_slogan: 'Creating value through technology'
+        }
+    };
+
+    let currentLang = 'zh';
+
+    function setLang(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+        document.querySelectorAll('.lang-switch button').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        document.querySelectorAll('[data-t]').forEach(el => {
+            const key = el.dataset.t;
+            if (i18n[lang][key]) {
+                if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                    el.placeholder = i18n[lang][key];
+                } else {
+                    el.textContent = i18n[lang][key];
+                }
+            }
+        });
+    }
+
+    // ===== Particle System =====
+    const canvas = document.getElementById('particles-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouseX = 0, mouseY = 0;
+
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    }
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.vx = (Math.random() - 0.5) * 0.4;
+            this.vy = (Math.random() - 0.5) * 0.4;
+            this.radius = Math.random() * 1.2 + 0.3;
+            this.opacity = Math.random() * 0.4 + 0.15;
+        }
+        update() {
+            this.x += this.vx; this.y += this.vy;
+            if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+            if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            const dx = mouseX - this.x, dy = mouseY - this.y;
+            const dist = Math.sqrt(dx*dx + dy*dy);
+            if (dist < 150) {
+                const force = (150 - dist) / 150;
+                this.vx -= dx * force * 0.001;
+                this.vy -= dy * force * 0.001;
+            }
+        }
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.radius, 0, Math.PI*2);
+            ctx.fillStyle = `rgba(0,212,255,${this.opacity})`;
+            ctx.fill();
+        }
+    }
+
+    function initParticles() {
+        particles = [];
+        const count = Math.min(70, Math.floor(window.innerWidth / 18));
+        for (let i = 0; i < count; i++) particles.push(new Particle());
+    }
+
+    function drawConnections() {
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i+1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx*dx + dy*dy);
+                if (dist < 110) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(0,212,255,${0.06*(1-dist/110)})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        drawConnections();
+        requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', () => { resizeCanvas(); initParticles(); });
+    window.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+    resizeCanvas(); initParticles(); animateParticles();
+
+    // ===== Scroll Reveal =====
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ===== Skill Bars =====
+    const skillObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const width = entry.target.dataset.width;
+                setTimeout(() => { entry.target.style.width = width; }, 300);
+            }
+        });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.skill-fill').forEach(el => skillObserver.observe(el));
+
+    // ===== Nav Scroll =====
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 50); });
+
+    // ===== Smooth Scroll =====
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.querySelector(this.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // ===== Counter Animation =====
+    function animateCounter(el, target, suffix='') {
+        let current = 0;
+        const step = target / 40;
+        const timer = setInterval(() => {
+            current += step;
+            if (current >= target) { el.textContent = target + suffix; clearInterval(timer); }
+            else { el.textContent = Math.floor(current) + suffix; }
+        }, 35);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.querySelectorAll('.num[data-count]').forEach(n => {
+                    animateCounter(n, parseInt(n.dataset.count), n.dataset.suffix || '');
+                });
+                statsObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.4 });
+    statsObserver.observe(document.querySelector('.hero-stats'));
+    </script>
+</body>
+</html>

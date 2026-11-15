@@ -10,3 +10,6 @@ The AI workspace that works for you. _ Notion_files/
 .env
 findyou.db
 *.log
+
+backup-desensitize-20261115/
+backup-git-20261115/
